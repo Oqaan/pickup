@@ -23,6 +23,12 @@ import AdaptationProgress from "../components/AdaptationProgress";
 import SeasonPicker from "../components/SeasonPicker";
 import { issueUrl } from "../issue";
 
+// Desktop share dialogs are clunky, so only touch devices get the system menu
+const nativeShare =
+  typeof navigator !== "undefined" &&
+  "share" in navigator &&
+  matchMedia("(pointer: coarse)").matches;
+
 function SeriesView() {
   const { slug } = useParams();
   // Start with what the middleware embedded. A blank first render is what
@@ -30,8 +36,8 @@ function SeriesView() {
   const [series, setSeries] = useState<SeriesDetail | null>(
     slug ? (seededSeries(slug) ?? cachedSeriesDetail(slug)) : null,
   );
-  const [picked, setPicked] = useState<number | null>(null);
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const reduceMotion = useReducedMotion();
   const navigate = useNavigate();
@@ -187,11 +193,15 @@ function SeriesView() {
     );
   }
 
-  // A "new season" card links here with ?season=, so open on that one
   const linked = series.adaptations.findIndex(
     (a) => a.name === searchParams.get("season"),
   );
-  const selected = picked ?? Math.max(linked, 0);
+  const selected = Math.max(linked, 0);
+  const pickSeason = (i: number) =>
+    setSearchParams(i === 0 ? {} : { season: series.adaptations[i].name }, {
+      replace: true,
+      preventScrollReset: true,
+    });
   const current = series.adaptations[selected];
   const seasonNames = series.adaptations.map((a) => a.name);
   const novel = series.sourceType === "light_novel";
@@ -260,10 +270,69 @@ function SeriesView() {
       : current.continueChapter
         ? `chapter ${current.continueChapter}${current.continueVolume ? `, volume ${current.continueVolume}` : ""}`
         : "no starting point";
+  const pageUrl =
+    `https://pickup.moe/anime/${series.slug}` +
+    (selected === 0 ? "" : `?season=${encodeURIComponent(current.name)}`);
+  const copyLink = async () => {
+    if (nativeShare) {
+      await navigator
+        .share({ title: `${series.title}, after ${current.name}`, url: pageUrl })
+        .catch(() => {});
+      return;
+    }
+    await navigator.clipboard.writeText(pageUrl);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+  const copyButton = (
+    <button
+      onClick={copyLink}
+      className="flex items-center gap-2 mt-6 font-mono text-xs tracking-widest text-sumi hover:text-jump cursor-pointer"
+    >
+      {nativeShare ? (
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          aria-hidden="true"
+          className="size-4"
+        >
+          <path d="M8 10V2M5 5l3-3 3 3M4 8H3v6h10V8h-1" />
+        </svg>
+      ) : copied ? (
+        <motion.svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          aria-hidden="true"
+          className="size-4 text-jump"
+          initial={reduceMotion ? false : { scale: 1.8, rotate: -12 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
+        >
+          <path d="M3 8.5l3 3 7-7" />
+        </motion.svg>
+      ) : (
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          aria-hidden="true"
+          className="size-4"
+        >
+          <path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.5 2.5 0 013.5 3.5L10.5 8M9 11.5l-1.2 1.2a2.5 2.5 0 01-3.5-3.5L5.5 8" />
+        </svg>
+      )}
+      {nativeShare ? "SHARE" : copied ? "COPIED" : "COPY LINK"}
+    </button>
+  );
   const reportUrl = issueUrl(
     `Wrong chapter: ${series.title}, ${current.name}`,
     [
-      `Page: https://pickup.moe/anime/${series.slug}`,
+      `Page: ${pageUrl}`,
       `Season: ${current.name}`,
       `Shown: ${shownAnswer}`,
       "Should be: ",
@@ -297,7 +366,7 @@ function SeriesView() {
         <SeasonPicker
           names={seasonNames}
           selected={selected}
-          onPick={setPicked}
+          onPick={pickSeason}
         />
 
         <div className="mt-12 sm:mt-16 pt-8 border-t border-tone flex flex-col sm:flex-row gap-6 sm:gap-8 sm:items-start relative">
@@ -382,6 +451,7 @@ function SeriesView() {
                 {notes}
               </>
             )}
+            {copyButton}
           </div>
 
           {answerCoverBlock("w-44 sm:w-40 shrink-0 lg:hidden")}
