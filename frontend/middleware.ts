@@ -518,6 +518,15 @@ async function seriesPage(url: URL, req: Request) {
       "@type": "FAQPage",
       mainEntity: questions,
     })}
+    ${ldScript({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "pickup", item: "https://pickup.moe/" },
+        { "@type": "ListItem", position: 2, name: "Library", item: "https://pickup.moe/browse" },
+        { "@type": "ListItem", position: 3, name: series.title, item: pageUrl },
+      ],
+    })}
     ${seed(series)}
   `;
 
