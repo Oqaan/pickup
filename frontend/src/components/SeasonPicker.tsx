@@ -8,9 +8,6 @@ type Props = {
 };
 
 const GLIDE = "cubic-bezier(0.2, 0, 0, 1)";
-// Screentone dots, like the grey shading in a printed manga
-const TONE =
-  "bg-[radial-gradient(circle,rgb(20_17_15/0.28)_1.1px,transparent_1.4px)] bg-size-[6px_6px]";
 const CELL =
   "font-body text-sm px-3 py-2 border text-center whitespace-nowrap";
 
@@ -58,13 +55,17 @@ export default function SeasonPicker({ names, selected, onPick }: Props) {
             onClick={() => onPick(i)}
             aria-pressed={i === selected}
             className={`${CELL} cursor-pointer transition-colors ${
-              i <= selected
-                ? `border-sumi text-sumi hover:text-jump ${i < selected ? TONE : ""}`
-                : "border-tone text-ash hover:border-sumi hover:text-jump"
+              i < selected
+                ? "border-dashed border-sumi text-ash hover:text-jump"
+                : i === selected
+                  ? "border-sumi text-sumi"
+                  : "border-tone text-ash hover:border-sumi hover:text-jump"
             }`}
           >
             {/* Same padding on both layers, so the black copy stays on top of its cell */}
-            <span className={`px-1 py-px ${i < selected ? "bg-paper" : ""}`}>
+            <span
+              className={`px-1 py-px ${i < selected ? "line-through decoration-sumi decoration-[1.5px]" : ""}`}
+            >
               {name}
             </span>
           </button>
