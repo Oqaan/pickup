@@ -43,6 +43,7 @@ const COVER_HOSTS = [
   "static.wikia.nocookie.net",
   "sevenseasentertainment.com",
   "images.yenpress.com",
+  "www.onepeacebooks.com",
 ];
 const sourceRe = new RegExp(
   `^(\\s*)coverUrl:\\s*(https://(?:${COVER_HOSTS.map((h) => h.replace(/\./g, "\\.")).join("|")})/\\S+)`,

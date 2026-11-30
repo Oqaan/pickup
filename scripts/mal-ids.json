@@ -450,5 +450,21 @@
   "konosuba": {
     "anime": 30831,
     "manga": 60553
+  },
+  "sword-art-online": {
+    "anime": 11757,
+    "manga": 21479
+  },
+  "danmachi": {
+    "anime": 28121,
+    "manga": 56743
+  },
+  "the-rising-of-the-shield-hero": {
+    "anime": 35790,
+    "manga": 67617
+  },
+  "no-game-no-life": {
+    "anime": 19815,
+    "manga": 48399
   }
 }
