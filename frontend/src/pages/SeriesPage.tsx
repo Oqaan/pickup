@@ -22,6 +22,7 @@ import CountUp from "../components/CountUp";
 import AdaptationProgress from "../components/AdaptationProgress";
 import SeasonPicker from "../components/SeasonPicker";
 import { issueUrl } from "../issue";
+import { addRecent, saveSeason, savedSeason } from "../saved";
 
 // Desktop share dialogs are clunky, so only touch devices get the system menu
 const nativeShare =
@@ -97,6 +98,10 @@ function SeriesView() {
       .then(setSeries)
       .catch((e: Error) => setError(e.message));
   }, [slug]);
+
+  useEffect(() => {
+    if (series) addRecent(series.slug);
+  }, [series]);
 
   // Warm the other seasons' covers so switching between them stays instant
   useEffect(() => {
@@ -193,15 +198,17 @@ function SeriesView() {
     );
   }
 
-  const linked = series.adaptations.findIndex(
-    (a) => a.name === searchParams.get("season"),
-  );
+  // A shared link wins over the season picked on an earlier visit
+  const wanted = searchParams.get("season") ?? savedSeason(series.slug);
+  const linked = series.adaptations.findIndex((a) => a.name === wanted);
   const selected = Math.max(linked, 0);
-  const pickSeason = (i: number) =>
+  const pickSeason = (i: number) => {
+    saveSeason(series.slug, i === 0 ? null : series.adaptations[i].name);
     setSearchParams(i === 0 ? {} : { season: series.adaptations[i].name }, {
       replace: true,
       preventScrollReset: true,
     });
+  };
   const current = series.adaptations[selected];
   const seasonNames = series.adaptations.map((a) => a.name);
   const novel = series.sourceType === "light_novel";

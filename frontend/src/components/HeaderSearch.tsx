@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import type { SeriesSummary } from "../types";
 import {
   cachedSeriesList,
@@ -8,15 +8,12 @@ import {
   seededList,
 } from "../api";
 import { cover } from "../cover";
+import { isTyping } from "../keys";
+import { recentSlugs } from "../saved";
 
 type FuseModule = typeof import("fuse.js").default;
 
 const MAX_RESULTS = 6;
-
-const isTyping = (el: EventTarget | null) =>
-  el instanceof HTMLElement &&
-  (el.isContentEditable ||
-    ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName));
 
 export default function HeaderSearch() {
   const [open, setOpen] = useState(false);
@@ -29,6 +26,7 @@ export default function HeaderSearch() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -94,6 +92,14 @@ export default function HeaderSearch() {
           .sort((a, b) => Number(wordStart(b)) - Number(wordStart(a)))
           .slice(0, MAX_RESULTS)
       : [];
+  const recent = open
+    ? recentSlugs()
+        .filter((slug) => pathname !== `/anime/${slug}`)
+        .flatMap((slug) => series.filter((s) => s.slug === slug))
+        .slice(0, MAX_RESULTS - 1)
+    : [];
+  const items = searching ? results : recent;
+  const listed = searching ? fuse !== null : recent.length > 0;
 
   function close() {
     setOpen(false);
@@ -138,43 +144,49 @@ export default function HeaderSearch() {
           }}
           onKeyDown={(e) => {
             if (e.key === "Escape") close();
-            else if (e.key === "ArrowDown" && results.length) {
+            else if (e.key === "ArrowDown" && items.length) {
               e.preventDefault();
-              setActive((a) => (a + 1) % results.length);
-            } else if (e.key === "ArrowUp" && results.length) {
+              setActive((a) => (a + 1) % items.length);
+            } else if (e.key === "ArrowUp" && items.length) {
               e.preventDefault();
-              setActive((a) => (a - 1 + results.length) % results.length);
-            } else if (e.key === "Enter" && results[active]) {
-              go(results[active]);
+              setActive((a) => (a - 1 + items.length) % items.length);
+            } else if (e.key === "Enter" && items[active]) {
+              go(items[active]);
             }
           }}
           placeholder="Search a series"
           aria-label="Search a series"
           role="combobox"
-          aria-expanded={searching}
+          aria-expanded={listed}
           aria-controls="header-search-results"
           aria-activedescendant={
-            results[active]
-              ? `header-search-${results[active].slug}`
-              : undefined
+            items[active] ? `header-search-${items[active].slug}` : undefined
           }
           enterKeyHint="go"
           className="flex-1 min-w-0 font-body text-sm bg-transparent text-sumi placeholder:text-ash focus:outline-none"
         />
       </label>
 
-      {searching && fuse && (
+      {listed && (
         <ul
           id="header-search-results"
           role="listbox"
           className="mt-2 bg-paper border border-sumi sm:absolute sm:inset-x-0 sm:top-full sm:z-40"
         >
-          {results.length === 0 ? (
+          {!searching && (
+            <li
+              role="presentation"
+              className="px-3 pt-3 pb-1 font-mono text-xs tracking-widest text-ash"
+            >
+              RECENT
+            </li>
+          )}
+          {items.length === 0 ? (
             <li className="px-3 py-3 font-mono text-xs tracking-widest text-ash">
               NOTHING FOUND
             </li>
           ) : (
-            results.map((s, i) => (
+            items.map((s, i) => (
               <li
                 key={s.slug}
                 id={`header-search-${s.slug}`}
