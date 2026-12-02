@@ -75,17 +75,6 @@ export default function Layout({ children }: Props) {
                 pickup tells you which manga chapter to start from once you stop
                 watching the anime.
               </p>
-              <p className="font-mono text-xs text-ash mt-4">
-                Built by{" "}
-                <a
-                  href="https://github.com/Oqaan"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-sumi hover:text-jump"
-                >
-                  Okan
-                </a>
-              </p>
             </div>
 
             <div>

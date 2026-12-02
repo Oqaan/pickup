@@ -128,7 +128,16 @@ export default function LegalPage() {
       <p className="mt-2 font-body text-base text-sumi/80 leading-relaxed">
         So the list is where you left it when you come back from a series, the
         site saves your scroll position in your browser's session storage. It
-        never leaves your device and is gone when you close the tab.
+        is gone when you close the tab.
+      </p>
+      <p className="mt-4 font-body text-base text-sumi/80 leading-relaxed">
+        The season you last picked for each series and the last few series you
+        opened are kept in your browser's local storage, so the site can open on
+        your season and list them in the search. This stays until you clear
+        your browser data.
+      </p>
+      <p className="mt-4 font-body text-base text-sumi/80 leading-relaxed">
+        Neither ever leaves your device or is sent to the server.
       </p>
 
       <h3 className="font-body font-semibold text-base text-sumi mt-8">
@@ -183,7 +192,7 @@ export default function LegalPage() {
       </p>
 
       <p className="font-mono text-xs tracking-widest text-ash mt-12">
-        LAST UPDATED OCTOBER 2026
+        LAST UPDATED DECEMBER 2026
       </p>
     </main>
   );
