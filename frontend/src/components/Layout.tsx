@@ -1,10 +1,12 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import HeaderSearch from "./HeaderSearch";
 
 type Props = {
   children: React.ReactNode;
 };
 
 export default function Layout({ children }: Props) {
+  const { pathname } = useLocation();
   return (
     <div className="min-h-screen flex flex-col">
       <a
@@ -13,7 +15,7 @@ export default function Layout({ children }: Props) {
       >
         SKIP TO CONTENT
       </a>
-      <header className="border-b border-tone">
+      <header className="relative z-30 border-b border-tone">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link
             to="/"
@@ -22,6 +24,8 @@ export default function Layout({ children }: Props) {
             pickup
           </Link>
           <div className="flex items-center gap-6">
+            {/* The home has its own big search field */}
+            {pathname !== "/" && <HeaderSearch key={pathname} />}
             <NavLink
               to="/browse"
               className={({ isActive }) =>
