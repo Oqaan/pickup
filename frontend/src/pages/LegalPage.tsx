@@ -127,14 +127,14 @@ export default function LegalPage() {
       </h3>
       <p className="mt-2 font-body text-base text-sumi/80 leading-relaxed">
         So the list is where you left it when you come back from a series, the
-        site saves your scroll position in your browser's session storage. It
-        is gone when you close the tab.
+        site saves your scroll position in your browser's session storage. It is
+        gone when you close the tab.
       </p>
       <p className="mt-4 font-body text-base text-sumi/80 leading-relaxed">
         The season you last picked for each series and the last few series you
         opened are kept in your browser's local storage, so the site can open on
-        your season and list them in the search. This stays until you clear
-        your browser data.
+        your season and list them in the search. This stays until you clear your
+        browser data.
       </p>
       <p className="mt-4 font-body text-base text-sumi/80 leading-relaxed">
         Neither ever leaves your device or is sent to the server.
@@ -144,9 +144,9 @@ export default function LegalPage() {
         Links to other sites
       </h3>
       <p className="mt-2 font-body text-base text-sumi/80 leading-relaxed">
-        Reading links, GitHub, MyAnimeList and MangaDex are only contacted when
-        you click a link to them. From then on their own privacy policies apply.
-        Issues you open on GitHub are public.
+        Reading links, GitHub, Discord, MyAnimeList and MangaDex are only
+        contacted when you click a link to them. From then on their own privacy
+        policies apply. Issues you open on GitHub are public.
       </p>
 
       <h3 className="font-body font-semibold text-base text-sumi mt-8">

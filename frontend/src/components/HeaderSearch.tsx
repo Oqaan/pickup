@@ -91,7 +91,7 @@ export default function HeaderSearch() {
         .slice(0, MAX_RESULTS - 1)
     : [];
   const items = searching ? results : recent;
-  const listed = searching ? fuse !== null : recent.length > 0;
+  const listed = open && (searching ? fuse !== null : recent.length > 0);
 
   function close() {
     setOpen(false);
@@ -104,115 +104,126 @@ export default function HeaderSearch() {
     navigate(`/anime/${s.slug}`);
   }
 
-  if (!open) {
-    return (
+  return (
+    // On phones the header is too narrow for the field, so it opens below it
+    <div
+      ref={wrapRef}
+      className="sm:relative"
+      onBlur={(e) => {
+        if (!wrapRef.current?.contains(e.relatedTarget as Node)) close();
+      }}
+    >
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => (open ? close() : setOpen(true))}
         aria-label="Search a series"
-        title="Search (/)"
-        className="text-ash hover:text-jump cursor-pointer"
+        aria-expanded={open}
+        className="sm:hidden text-ash hover:text-jump cursor-pointer"
       >
         <SearchIcon size={18} />
       </button>
-    );
-  }
-
-  return (
-    <div
-      ref={wrapRef}
-      className="absolute inset-x-0 top-full bg-paper border-b border-tone px-6 py-3 sm:p-0 sm:border-0 sm:bg-transparent sm:relative"
-    >
-      <label className="flex items-center gap-2 h-9 px-3 border border-sumi sm:w-72 cursor-text">
-        <span className="text-sumi shrink-0">
-          <SearchIcon size={14} />
-        </span>
-        <input
-          ref={inputRef}
-          value={query}
-          onChange={(e) => {
-            setQuery(e.target.value);
-            setActive(0);
-          }}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") close();
-            else if (e.key === "ArrowDown" && items.length) {
-              e.preventDefault();
-              setActive((a) => (a + 1) % items.length);
-            } else if (e.key === "ArrowUp" && items.length) {
-              e.preventDefault();
-              setActive((a) => (a - 1 + items.length) % items.length);
-            } else if (e.key === "Enter" && items[active]) {
-              go(items[active]);
+      <div
+        className={`${open ? "absolute inset-x-0 top-full bg-paper border-b border-tone px-6 py-3" : "hidden"} sm:block sm:static sm:p-0 sm:border-0 sm:bg-transparent`}
+      >
+        <label className="group flex items-center gap-2 h-9 px-3 border border-tone focus-within:border-sumi sm:w-64 cursor-text transition">
+          <span className="text-ash group-focus-within:text-sumi shrink-0">
+            <SearchIcon size={14} />
+          </span>
+          <input
+            ref={inputRef}
+            value={query}
+            onFocus={() => setOpen(true)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActive(0);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                close();
+                e.currentTarget.blur();
+              } else if (e.key === "ArrowDown" && items.length) {
+                e.preventDefault();
+                setActive((a) => (a + 1) % items.length);
+              } else if (e.key === "ArrowUp" && items.length) {
+                e.preventDefault();
+                setActive((a) => (a - 1 + items.length) % items.length);
+              } else if (e.key === "Enter" && items[active]) {
+                go(items[active]);
+              }
+            }}
+            placeholder="Search a series"
+            aria-label="Search a series"
+            role="combobox"
+            aria-expanded={listed}
+            aria-controls="header-search-results"
+            aria-activedescendant={
+              items[active] ? `header-search-${items[active].slug}` : undefined
             }
-          }}
-          placeholder="Search a series"
-          aria-label="Search a series"
-          role="combobox"
-          aria-expanded={listed}
-          aria-controls="header-search-results"
-          aria-activedescendant={
-            items[active] ? `header-search-${items[active].slug}` : undefined
-          }
-          enterKeyHint="go"
-          className="flex-1 min-w-0 font-body text-sm bg-transparent text-sumi placeholder:text-ash focus:outline-none"
-        />
-      </label>
+            enterKeyHint="go"
+            className="flex-1 min-w-0 font-body text-sm bg-transparent text-sumi placeholder:text-ash focus:outline-none"
+          />
+          {!open && (
+            <kbd className="hidden sm:block font-mono text-xs leading-none text-ash border border-tone px-1.5 py-1">
+              /
+            </kbd>
+          )}
+        </label>
 
-      {listed && (
-        <ul
-          id="header-search-results"
-          role="listbox"
-          className="mt-2 bg-paper border border-sumi sm:absolute sm:inset-x-0 sm:top-full sm:z-40"
-        >
-          {!searching && (
-            <li
-              role="presentation"
-              className="px-3 pt-3 pb-1 font-mono text-xs tracking-widest text-ash"
-            >
-              RECENT
-            </li>
-          )}
-          {items.length === 0 ? (
-            <li className="px-3 py-3 font-mono text-xs tracking-widest text-ash">
-              NOTHING FOUND
-            </li>
-          ) : (
-            items.map((s, i) => (
+        {listed && (
+          <ul
+            id="header-search-results"
+            role="listbox"
+            className="mt-2 bg-paper border border-sumi sm:absolute sm:inset-x-0 sm:top-full sm:z-40"
+          >
+            {!searching && (
               <li
-                key={s.slug}
-                id={`header-search-${s.slug}`}
-                role="option"
-                aria-selected={i === active}
-                onPointerEnter={() => {
-                  setActive(i);
-                  prefetchSeriesDetail(s.slug);
-                }}
+                role="presentation"
+                className="px-3 pt-3 pb-1 font-mono text-xs tracking-widest text-ash"
               >
-                <Link
-                  to={`/anime/${s.slug}`}
-                  tabIndex={-1}
-                  onClick={close}
-                  className={`flex items-center gap-3 px-3 py-2 ${i === active ? "text-jump" : "text-sumi"}`}
-                >
-                  <div className="w-8 aspect-2/3 shrink-0 bg-tone/30">
-                    {s.coverUrl && (
-                      <img
-                        {...cover(s.coverUrl, [64], "32px")}
-                        alt=""
-                        className="w-full h-full object-cover"
-                      />
-                    )}
-                  </div>
-                  <span className="font-body text-sm leading-snug line-clamp-2">
-                    {s.title}
-                  </span>
-                </Link>
+                RECENT
               </li>
-            ))
-          )}
-        </ul>
-      )}
+            )}
+            {items.length === 0 ? (
+              <li className="px-3 py-3 font-mono text-xs tracking-widest text-ash">
+                NOTHING FOUND
+              </li>
+            ) : (
+              items.map((s, i) => (
+                <li
+                  key={s.slug}
+                  id={`header-search-${s.slug}`}
+                  role="option"
+                  aria-selected={i === active}
+                  onPointerEnter={() => {
+                    setActive(i);
+                    prefetchSeriesDetail(s.slug);
+                  }}
+                >
+                  <Link
+                    to={`/anime/${s.slug}`}
+                    tabIndex={-1}
+                    onClick={close}
+                    className={`flex items-center gap-3 px-3 py-2 ${i === active ? "text-jump" : "text-sumi"}`}
+                  >
+                    <div className="w-8 aspect-2/3 shrink-0 bg-tone/30">
+                      {s.coverUrl && (
+                        <img
+                          {...cover(s.coverUrl, [64], "32px")}
+                          alt=""
+                          className="w-full h-full object-cover"
+                        />
+                      )}
+                    </div>
+                    <span className="font-body text-sm leading-snug line-clamp-2">
+                      {s.title}
+                    </span>
+                  </Link>
+                </li>
+              ))
+            )}
+          </ul>
+        )}
+      </div>
     </div>
   );
 }

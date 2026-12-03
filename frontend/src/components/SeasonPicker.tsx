@@ -53,6 +53,15 @@ export default function SeasonPicker({ names, selected, onPick }: Props) {
           <button
             key={name}
             onClick={() => onPick(i)}
+            onKeyDown={(e) => {
+              const step =
+                e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+              const next = i + step;
+              if (!step || next < 0 || next >= names.length) return;
+              e.preventDefault();
+              onPick(next);
+              box.current?.querySelectorAll("button")[next]?.focus();
+            }}
             aria-pressed={i === selected}
             className={`${CELL} cursor-pointer transition-colors ${
               i < selected
