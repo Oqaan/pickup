@@ -10,6 +10,7 @@ import {
 import { cover } from "../cover";
 import { isTyping } from "../keys";
 import { recentSlugs } from "../saved";
+import { wordStartsFirst } from "../rank";
 
 type FuseModule = typeof import("fuse.js").default;
 
@@ -76,21 +77,12 @@ export default function HeaderSearch() {
 
   const q = query.trim().toLowerCase();
   const searching = q.length >= 2;
-  // Fuse ranks "fr" in Girlfriend as high as in Frieren, so word starts go first
-  const wordStart = (s: SeriesSummary) =>
-    [s.title, ...s.aliases].some((t) =>
-      t
-        .toLowerCase()
-        .split(/[^a-z0-9]+/)
-        .some((w) => w.startsWith(q)),
-    );
   const results =
     searching && fuse
-      ? fuse
-          .search(q)
-          .map((r) => r.item)
-          .sort((a, b) => Number(wordStart(b)) - Number(wordStart(a)))
-          .slice(0, MAX_RESULTS)
+      ? wordStartsFirst(
+          fuse.search(q).map((r) => r.item),
+          q,
+        ).slice(0, MAX_RESULTS)
       : [];
   const recent = open
     ? recentSlugs()

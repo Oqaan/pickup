@@ -254,6 +254,13 @@
   startYear: 2021
   publicationStatus: RELEASING
   verifiedAt: 2026-08-04
+  readingLinks:
+    - label: MANGA Plus
+      url: https://mangaplus.shueisha.co.jp/titles/100171
+      sortOrder: 1
+    - label: Viz
+      url: https://www.viz.com/dandadan
+      sortOrder: 2
   adaptations:
     - name: Season 1
       episodes: 12
@@ -286,6 +293,13 @@
   totalVolumes: 27
   verifiedAt: 2026-08-04
   notes: "The story ends at chapter 232. Volume 27 collects the Terraforming one-shot and the three-chapter sequel Dr. Stone 4D Science, if you want more."
+  readingLinks:
+    - label: MANGA Plus
+      url: https://mangaplus.shueisha.co.jp/titles/100010
+      sortOrder: 1
+    - label: Viz
+      url: https://www.viz.com/dr-stone
+      sortOrder: 2
   adaptations:
     - name: Season 1
       episodes: 24
@@ -357,6 +371,10 @@
   startYear: 2020
   publicationStatus: RELEASING
   verifiedAt: 2026-08-04
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/manga-books/manga/frieren-beyond-journey-s-end/all
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 28
@@ -422,6 +440,10 @@
   totalVolumes: 16
   verifiedAt: 2026-08-04
   readingLinks: []
+  readingLinks:
+    - label: Dark Horse
+      url: https://digital.darkhorse.com/books/3c3d2d69109b4801873eb67e69c9f9ee/mob-psycho-100-volume-1
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 12
@@ -459,6 +481,10 @@
   totalChapters: 205
   totalVolumes: 23
   verifiedAt: 2026-08-25
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/demon-slayer-kimetsu-no-yaiba
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 26
@@ -519,6 +545,10 @@
   totalChapters: 431
   totalVolumes: 42
   verifiedAt: 2026-11-11
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/my-hero-academia
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 13
@@ -600,6 +630,13 @@
   publicationStatus: RELEASING
   verifiedAt: 2026-11-12
   notes: "This maps the 2011 anime. The manga continues well past where it ends, though it updates rarely."
+  readingLinks:
+    - label: MANGA Plus
+      url: https://mangaplus.shueisha.co.jp/titles/100015
+      sortOrder: 1
+    - label: Viz
+      url: https://www.viz.com/hunter-x-hunter
+      sortOrder: 2
   adaptations:
     - name: "Hunter Exam Arc"
       episodes: 26
@@ -674,6 +711,10 @@
   totalVolumes: 72
   verifiedAt: 2026-08-05
   notes: "This covers the first Naruto anime. Shippuden picks up right after, both adapting the same manga. Filler arcs are left out."
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/manga-books/manga/naruto/all
+      sortOrder: 1
   adaptations:
     - name: "Land of Waves Arc"
       episodes: 19
@@ -738,6 +779,10 @@
   totalVolumes: 72
   verifiedAt: 2026-08-05
   notes: "Shippuden adapts the same manga from the time-skip onward, chapter 245 to the end. Filler arcs are left out."
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/manga-books/manga/naruto/all
+      sortOrder: 1
   adaptations:
     - name: "Kazekage Rescue Arc"
       episodes: 32
@@ -873,6 +918,10 @@
   totalVolumes: 34
   verifiedAt: 2026-08-08
   notes: "The anime is split across seasons and parts, all adapting the same manga. Filler is minimal here, but the season 1 finale takes some action liberties."
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/attack-on-titan/
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 25
@@ -939,6 +988,13 @@
   publicationStatus: RELEASING
   verifiedAt: 2026-08-08
   notes: "The anime covers the manga from the start. Only the finished first season is mapped here; season 2 has been announced but hasn't aired yet."
+  readingLinks:
+    - label: MANGA Plus
+      url: https://mangaplus.shueisha.co.jp/titles/100127
+      sortOrder: 1
+    - label: Viz
+      url: https://www.viz.com/sakamoto-days
+      sortOrder: 2
   adaptations:
     - name: "Season 1 Part 1"
       episodes: 11
@@ -971,6 +1027,10 @@
   totalVolumes: 16
   verifiedAt: 2026-08-08
   notes: "The anime adapts the manga from the start. Season 2's finale is rushed and skips material, so the continue point is set a little earlier for a cleaner read."
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/kaiju-no-8
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 12
@@ -1004,6 +1064,13 @@
   totalVolumes: 28
   verifiedAt: 2026-08-08
   notes: "The anime adapts the manga from the start. Only the finished first season is mapped here. Season 2 is still airing and will be added once it finishes."
+  readingLinks:
+    - label: MANGA Plus
+      url: https://mangaplus.shueisha.co.jp/titles/100157
+      sortOrder: 1
+    - label: Viz
+      url: https://www.viz.com/blue-box
+      sortOrder: 2
   adaptations:
     - name: "Season 1"
       episodes: 25
@@ -1029,6 +1096,10 @@
   totalVolumes: 16
   verifiedAt: 2026-08-08
   notes: "The anime rearranges some chapters. Season 2 pulls a scene from much later forward as a teaser, and Season 3 goes back to fill in what was skipped."
+  readingLinks:
+    - label: Yen Press
+      url: https://yenpress.com/series/oshi-no-ko
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 11
@@ -1068,6 +1139,10 @@
   publicationStatus: RELEASING
   verifiedAt: 2026-08-08
   notes: "The anime adapts Murata's manga, not the original webcomic. Season 3 Part 1 has a heavily stitched-together finale, and Season 3 Part 2 arrives in 2027."
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/one-punch-man
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 12
@@ -1252,6 +1327,10 @@
   totalVolumes: 74
   verifiedAt: 2026-10-27
   notes: "The original anime (2004-2012) has several filler stretches between arcs, so the arc blocks below are not continuous in episode count. Thousand-Year Blood War is a separate series from 2022, so its episode numbers start again at 1."
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/bleach
+      sortOrder: 1
   adaptations:
     - name: "Agent of the Shinigami arc"
       episodes: 20
@@ -1382,6 +1461,13 @@
   totalVolumes: 38
   verifiedAt: 2026-11-12
   notes: "The anime ran as one continuous series in Japan, so the arc blocks below are what you can stop after. The new season is still airing and will be added once it finishes."
+  readingLinks:
+    - label: MANGA Plus
+      url: https://mangaplus.shueisha.co.jp/titles/100003
+      sortOrder: 1
+    - label: Viz
+      url: https://www.viz.com/black-clover
+      sortOrder: 2
   adaptations:
     - name: "Magic Knights Entrance arc"
       episodes: 13
@@ -1731,6 +1817,13 @@
   totalVolumes: 45
   verifiedAt: 2026-08-27
   notes: "The four TV seasons stop well before the end. The story carries on in films instead: The Dumpster Battle covers the next stretch and the final film is set for 2027, so everything past it has to be read for now."
+  readingLinks:
+    - label: MANGA Plus
+      url: https://mangaplus.shueisha.co.jp/titles/100014
+      sortOrder: 1
+    - label: Viz
+      url: https://www.viz.com/haikyu
+      sortOrder: 2
   adaptations:
     - name: "Season 1"
       episodes: 25
@@ -1792,6 +1885,10 @@
   totalChapters: 97
   totalVolumes: 14
   verifiedAt: 2026-08-27
+  readingLinks:
+    - label: Yen Press
+      url: https://yenpress.com/series/delicious-in-dungeon
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 24
@@ -1816,6 +1913,10 @@
   totalChapters: 239
   totalVolumes: 27
   verifiedAt: 2026-08-27
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/undead-unluck
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 24
@@ -1850,6 +1951,10 @@
   totalVolumes: 40
   verifiedAt: 2026-08-27
   notes: "Season 2 is still airing and will be added once it finishes."
+  readingLinks:
+    - label: Titan Manga
+      url: https://www.penguinrandomhouse.com/series/46T/aoashi/
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 24
@@ -1876,6 +1981,10 @@
   totalVolumes: 27
   verifiedAt: 2026-08-27
   notes: "The 2003 anime is a separate story that leaves the manga early and invents its own ending. Only Brotherhood follows the manga."
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/fullmetal-alchemist
+      sortOrder: 1
   adaptations:
     - name: "Brotherhood"
       episodes: 64
@@ -1899,6 +2008,10 @@
   totalChapters: 108
   totalVolumes: 12
   verifiedAt: 2026-08-27
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/death-note
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 37
@@ -1923,6 +2036,10 @@
   totalChapters: 304
   totalVolumes: 34
   verifiedAt: 2026-08-27
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/fire-force/
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 24
@@ -1959,6 +2076,13 @@
   publicationStatus: RELEASING
   verifiedAt: 2026-08-27
   notes: "Split by saga rather than season, since the anime runs continuously. The episode ranges include the filler that sits between the canon arcs. The Elbaph arc is still airing and gets its own block once it is done."
+  readingLinks:
+    - label: MANGA Plus
+      url: https://mangaplus.shueisha.co.jp/titles/100020
+      sortOrder: 1
+    - label: Viz
+      url: https://www.viz.com/one-piece
+      sortOrder: 2
   adaptations:
     - name: "East Blue Saga"
       episodes: 61
@@ -2073,6 +2197,10 @@
   startYear: 2022
   publicationStatus: RELEASING
   verifiedAt: 2026-08-27
+  readingLinks:
+    - label: K Manga
+      url: https://kmanga.kodansha.com/title/10010
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 24
@@ -2097,6 +2225,10 @@
   totalChapters: 200
   totalVolumes: 20
   verifiedAt: 2026-08-28
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/call-of-the-night
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 13
@@ -2129,6 +2261,10 @@
   totalChapters: 115
   totalVolumes: 15
   verifiedAt: 2026-08-28
+  readingLinks:
+    - label: Manga UP!
+      url: https://global.manga-up.com/manga/113
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 12
@@ -2643,6 +2779,10 @@
   startYear: 2006
   publicationStatus: RELEASING
   verifiedAt: 2026-08-29
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/kingdom
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 38
@@ -2838,6 +2978,10 @@
   publicationStatus: RELEASING
   verifiedAt: 2026-08-30
   notes: "Season 3 is still airing and will be added once it finishes."
+  readingLinks:
+    - label: Manga UP!
+      url: https://global.manga-up.com/manga/164
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 24
@@ -2867,6 +3011,10 @@
   startYear: 2017
   publicationStatus: RELEASING
   verifiedAt: 2026-10-06
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/rent-a-girlfriend/
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 12
@@ -2920,6 +3068,10 @@
   startYear: 1989
   publicationStatus: RELEASING
   verifiedAt: 2026-08-30
+  readingLinks:
+    - label: K Manga
+      url: https://kmanga.kodansha.com/title/10071
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 75
@@ -2967,6 +3119,10 @@
   totalChapters: 276
   totalVolumes: 31
   verifiedAt: 2026-09-02
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/slam-dunk
+      sortOrder: 1
   adaptations:
     - name: "1993 anime"
       episodes: 101
@@ -2997,6 +3153,10 @@
   startYear: 2012
   publicationStatus: RELEASING
   verifiedAt: 2026-09-02
+  readingLinks:
+    - label: Seven Seas
+      url: https://sevenseasentertainment.com/series/made-in-abyss/
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 13
@@ -3031,6 +3191,10 @@
   startYear: 2017
   publicationStatus: RELEASING
   verifiedAt: 2026-09-02
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/blue-period/
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 12
@@ -3256,6 +3420,10 @@
   totalVolumes: 29
   verifiedAt: 2026-11-11
   notes: "The anime moves quickly and condenses the manga as it goes, so it does not stop on a clean chapter break. Season 2 Part 2 is still airing and will be added once it finishes."
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/mission-yozakura-family
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 27
@@ -3285,6 +3453,10 @@
   startYear: 2020
   publicationStatus: RELEASING
   verifiedAt: 2026-09-06
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/medalist/
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 13
@@ -3314,6 +3486,10 @@
   startYear: 2021
   publicationStatus: RELEASING
   verifiedAt: 2026-09-06
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/the-fragrant-flower-blooms-with-dignity/
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 13
@@ -3338,6 +3514,13 @@
   totalChapters: 238
   totalVolumes: 27
   verifiedAt: 2026-10-06
+  readingLinks:
+    - label: MANGA Plus
+      url: https://mangaplus.shueisha.co.jp/titles/100139
+      sortOrder: 1
+    - label: Viz
+      url: https://www.viz.com/elusive-samurai
+      sortOrder: 2
   adaptations:
     - name: Season 1
       episodes: 12
@@ -3485,6 +3668,10 @@
   totalChapters: 201
   totalVolumes: 25
   verifiedAt: 2026-11-11
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/to-your-eternity/
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 20
@@ -3828,6 +4015,10 @@
   startYear: 2020
   publicationStatus: RELEASING
   verifiedAt: 2026-09-19
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/shangri-la-frontier/
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 25
@@ -3856,6 +4047,10 @@
   startYear: 2017
   publicationStatus: RELEASING
   verifiedAt: 2026-10-06
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/welcome-to-demon-school-iruma-kun/
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 23
@@ -3929,6 +4124,10 @@
   startYear: 2020
   publicationStatus: RELEASING
   verifiedAt: 2026-10-06
+  readingLinks:
+    - label: K Manga
+      url: https://kmanga.kodansha.com/title/10016
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 12
@@ -3960,6 +4159,10 @@
   startYear: 2014
   publicationStatus: RELEASING
   verifiedAt: 2026-09-23
+  readingLinks:
+    - label: Yen Press
+      url: https://yenpress.com/series/kakegurui-compulsive-gambler
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 12
@@ -3991,6 +4194,10 @@
   startYear: 2012
   publicationStatus: RELEASING
   verifiedAt: 2026-09-23
+  readingLinks:
+    - label: Yen Press
+      url: https://yenpress.com/series/bungo-stray-dogs
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 12
@@ -4042,6 +4249,10 @@
   startYear: 2016
   publicationStatus: RELEASING
   verifiedAt: 2026-09-23
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/witch-hat-atelier/
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 13
@@ -4066,6 +4277,10 @@
   totalChapters: 154
   totalVolumes: 20
   verifiedAt: 2026-09-23
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/dont-toy-with-me-miss-nagatoro/
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 12
@@ -4095,6 +4310,10 @@
   startYear: 2018
   publicationStatus: RELEASING
   verifiedAt: 2026-09-23
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/fly-me-to-the-moon
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 12
@@ -4126,6 +4345,10 @@
   startYear: 2013
   publicationStatus: RELEASING
   verifiedAt: 2026-09-23
+  readingLinks:
+    - label: Seven Seas
+      url: https://sevenseasentertainment.com/series/the-ancient-magus-bride/
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 24
@@ -4162,6 +4385,10 @@
   startYear: 2018
   publicationStatus: RELEASING
   verifiedAt: 2026-09-23
+  readingLinks:
+    - label: Denpa
+      url: https://denpa.pub/category/heavenly-delusion
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 13
@@ -4185,6 +4412,10 @@
   startYear: 2014
   publicationStatus: RELEASING
   verifiedAt: 2026-09-27
+  readingLinks:
+    - label: Yen Press
+      url: https://yenpress.com/series/toilet-bound-hanako-kun
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 12
@@ -4225,6 +4456,10 @@
   totalChapters: 108
   totalVolumes: 13
   verifiedAt: 2026-09-27
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/land-of-the-lustrous/
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 12
@@ -4250,6 +4485,10 @@
   totalChapters: 155
   totalVolumes: 27
   verifiedAt: 2026-09-27
+  readingLinks:
+    - label: Viz
+      url: https://www.viz.com/claymore
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 26
@@ -4276,6 +4515,10 @@
   totalVolumes: 14
   verifiedAt: 2026-09-27
   notes: "The 2023 and 2024 TV specials are original stories set after the ending, so they aren't part of the manga."
+  readingLinks:
+    - label: Kodansha
+      url: https://kodansha.us/series/the-quintessential-quintuplets/
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 12
@@ -4353,6 +4596,10 @@
   startYear: 2007
   publicationStatus: RELEASING
   verifiedAt: 2026-10-18
+  readingLinks:
+    - label: Denpa
+      url: https://denpa.pub/book/march-comes-in-like-a-lion-volume-1
+      sortOrder: 1
   adaptations:
     - name: "Season 1"
       episodes: 22
@@ -4531,6 +4778,10 @@
   startYear: 2019
   publicationStatus: RELEASING
   verifiedAt: 2026-11-12
+  readingLinks:
+    - label: Inklore
+      url: https://www.penguin.co.uk/series/MLSYK/my-love-story-with-yamada-kun-at-lv999
+      sortOrder: 1
   adaptations:
     - name: Season 1
       episodes: 13

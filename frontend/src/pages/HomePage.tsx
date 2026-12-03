@@ -14,6 +14,7 @@ import { useSeo } from "../useSeo";
 import SearchBar from "../components/SearchBar";
 import Shelf from "../components/Shelf";
 import { isTyping } from "../keys";
+import { wordStartsFirst } from "../rank";
 
 // Opening a series throws this page away, so save what the user had open.
 // Saved per history entry, so going back finds it and a fresh visit does not
@@ -158,7 +159,12 @@ export default function HomePage() {
   }, [ready, historyKey]);
 
   const results =
-    query.length >= 2 && fuse ? fuse.search(query).map((r) => r.item) : series;
+    query.length >= 2 && fuse
+      ? wordStartsFirst(
+          fuse.search(query).map((r) => r.item),
+          query,
+        )
+      : series;
 
   const searching = query.length >= 2;
   const limit = searching ? searchShown : PER_PAGE;
