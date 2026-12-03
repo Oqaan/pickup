@@ -21,7 +21,7 @@ export default function AboutPage() {
 
         <p>
           So this site does the looking up. Pick a series, say how far you got,
-          and you get a chapter number.
+          and you get a chapter number. For light novels, it's the volume.
         </p>
       </div>
 
@@ -46,7 +46,7 @@ export default function AboutPage() {
         </p>
 
         <p>
-          Covers come from{" "}
+          Manga covers come from{" "}
           <a
             href="https://mangadex.org"
             target="_blank"
@@ -55,7 +55,8 @@ export default function AboutPage() {
           >
             MangaDex
           </a>
-          . The popularity ordering on the home page comes from{" "}
+          , light novel covers from their English publishers. The popularity
+          ordering on the home page comes from{" "}
           <a
             href="https://myanimelist.net"
             target="_blank"
@@ -82,10 +83,12 @@ export default function AboutPage() {
           </a>{" "}
           or just{" "}
           <a
-            href="mailto:hey@pickup.moe"
+            href="https://discord.com/users/692075007274254417"
+            target="_blank"
+            rel="noreferrer"
             className="text-sumi hover:text-jump underline underline-offset-4"
           >
-            send a mail
+            message me on Discord
           </a>
           .
         </p>

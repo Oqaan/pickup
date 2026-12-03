@@ -24,8 +24,9 @@ export default function Layout({ children }: Props) {
             pickup
           </Link>
           <div className="flex items-center gap-6">
-            {/* The home has its own big search field */}
-            {pathname !== "/" && <HeaderSearch key={pathname} />}
+            {(pathname.startsWith("/anime/") || pathname === "/browse") && (
+              <HeaderSearch key={pathname} />
+            )}
             <NavLink
               to="/browse"
               className={({ isActive }) =>
@@ -72,8 +73,8 @@ export default function Layout({ children }: Props) {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-10">
             <div>
               <p className="font-body text-sm text-sumi leading-relaxed">
-                pickup tells you which manga chapter to start from once you stop
-                watching the anime.
+                pickup tells you where to start reading once you stop watching
+                the anime.
               </p>
             </div>
 
@@ -92,7 +93,8 @@ export default function Layout({ children }: Props) {
                     className="text-sumi hover:text-jump"
                   >
                     MangaDex
-                  </a>
+                  </a>{" "}
+                  and the publishers
                 </li>
                 <li>
                   Popularity from{" "}
@@ -135,10 +137,12 @@ export default function Layout({ children }: Props) {
                 </li>
                 <li>
                   <a
-                    href="mailto:hey@pickup.moe"
+                    href="https://discord.com/users/692075007274254417"
+                    target="_blank"
+                    rel="noreferrer"
                     className="text-sumi hover:text-jump"
                   >
-                    Contact me
+                    Contact me on Discord
                   </a>
                 </li>
               </ul>
