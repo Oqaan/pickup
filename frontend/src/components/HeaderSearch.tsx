@@ -8,6 +8,7 @@ import {
   seededList,
 } from "../api";
 import { cover } from "../cover";
+import { issueUrl } from "../issue";
 import { isTyping } from "../keys";
 import { recentSlugs } from "../saved";
 import { wordStartsFirst } from "../rank";
@@ -184,8 +185,16 @@ export default function HeaderSearch() {
               </li>
             )}
             {items.length === 0 ? (
-              <li className="px-3 py-3 font-mono text-xs tracking-widest text-ash">
+              <li className="flex justify-between gap-4 px-3 py-3 font-mono text-xs tracking-widest text-ash">
                 NOTHING FOUND
+                <a
+                  href={issueUrl(`Suggest: ${query.trim()}`)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-sumi hover:text-jump"
+                >
+                  SUGGEST IT →
+                </a>
               </li>
             ) : (
               items.map((s, i) => (
