@@ -39,9 +39,7 @@ const isNovel = (s: SeriesSummary) => s.sourceType === "light_novel";
 function tag(s: SeriesSummary) {
   const source = s.sourceType === "light_novel" ? "NOVEL" : "MANGA";
   if (s.caughtUp) return { label: "ANIME CAUGHT UP", loud: false };
-  if (s.publicationStatus === "FINISHED")
-    return { label: `${source} IS AHEAD`, loud: true };
-  return { label: `${source} ONGOING`, loud: false };
+  return { label: `${source} IS AHEAD`, loud: true };
 }
 
 function size(s: SeriesSummary) {
