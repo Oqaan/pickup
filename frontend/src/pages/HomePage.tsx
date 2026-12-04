@@ -8,7 +8,12 @@ import {
 } from "../api";
 import { cover } from "../cover";
 import { issueUrl } from "../issue";
-import { Link, useLocation, useSearchParams } from "react-router-dom";
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useSeo } from "../useSeo";
 import SearchBar from "../components/SearchBar";
@@ -81,6 +86,7 @@ export default function HomePage() {
   const [error, setError] = useState(false);
   const reduceMotion = useReducedMotion();
   const { key: historyKey } = useLocation();
+  const navigate = useNavigate();
   const [searchShown, setSearchShown] = useState(
     () => remembered(historyKey)?.shown ?? PER_PAGE,
   );
@@ -285,6 +291,9 @@ export default function HomePage() {
             setSearchShown(PER_PAGE);
             searchRef.current?.focus();
           }}
+          onEnter={() => {
+            if (searching && results[0]) navigate(`/anime/${results[0].slug}`);
+          }}
         />
       </div>
 
@@ -441,8 +450,8 @@ export default function HomePage() {
       {searching && ready && results.length === 0 && (
         <div className="mt-8">
           <p className="font-body text-sm text-sumi/70 max-w-prose">
-            Not in the database yet. It's a small list for now, growing as I
-            verify each entry by hand.
+            Not in the database yet. Every entry is verified by hand, so the
+            list grows a few series at a time.
           </p>
           <a
             href={issueUrl(`Suggest: ${query}`)}

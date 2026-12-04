@@ -3,6 +3,7 @@ type Props = {
   onChange: (value: string) => void;
   onFocus: () => void;
   onClear: () => void;
+  onEnter?: () => void;
   ref?: React.Ref<HTMLInputElement>;
 };
 
@@ -11,6 +12,7 @@ export default function SearchBar({
   onChange,
   onFocus,
   onClear,
+  onEnter,
   ref,
 }: Props) {
   return (
@@ -38,6 +40,8 @@ export default function SearchBar({
           if (e.key === "Escape") {
             onChange("");
             e.currentTarget.blur();
+          } else if (e.key === "Enter") {
+            onEnter?.();
           }
         }}
         placeholder="Search a series"

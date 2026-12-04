@@ -246,6 +246,9 @@ export default async function middleware(req: Request) {
   const path = url.pathname.replace(/(.)\/$/, "$1");
   if (path === "/") return homepage(req);
   if (path === "/browse") return browsePage(req);
+  if (path === "/library") {
+    return Response.redirect(new URL(`/browse${url.search}`, url), 301);
+  }
   if (path === "/about") return aboutPage(req);
   if (path === "/legal") return legalPage(req);
   if (path.startsWith("/anime/")) return seriesPage(url, req);

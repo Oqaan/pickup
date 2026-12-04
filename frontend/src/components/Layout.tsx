@@ -163,8 +163,8 @@ export default function Layout({ children }: Props) {
             <Link to="/legal" className="hover:text-jump">
               Legal
             </Link>
-            <span>·</span>
-            <span>pickup hosts nothing, it only points you to the chapter</span>
+            <span className="hidden sm:inline">·</span>
+            <span className="w-full sm:w-auto">pickup hosts nothing, it only points you to the chapter</span>
           </div>
         </div>
       </footer>

@@ -12,5 +12,10 @@ export function wordStartsFirst<T extends Searchable>(items: T[], query: string)
     return 2;
   };
   const ranks = new Map(items.map((s) => [s, rank(s)]));
-  return [...items].sort((a, b) => ranks.get(a)! - ranks.get(b)!);
+  // Fuzzy hits deep inside an alias ("jujutsu" in Renkinjutsushi) only help
+  // when nothing matches a word start, like when the query has a typo
+  const best = Math.min(...ranks.values());
+  return items
+    .filter((s) => best === 2 || ranks.get(s)! < 2)
+    .sort((a, b) => ranks.get(a)! - ranks.get(b)!);
 }
