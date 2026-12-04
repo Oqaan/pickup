@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://pickup.moe/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://pickup.moe/browse</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://pickup.moe/about</loc>
@@ -478,5 +478,21 @@
   <url>
     <loc>https://pickup.moe/anime/no-game-no-life</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://pickup.moe/anime/horimiya</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://pickup.moe/anime/86-eighty-six</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://pickup.moe/anime/rascal-does-not-dream-of-bunny-girl-senpai</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://pickup.moe/anime/toradora</loc>
+    <lastmod>2026-12-04</lastmod>
   </url>
 </urlset>
