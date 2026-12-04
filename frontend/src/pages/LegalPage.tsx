@@ -95,6 +95,16 @@ export default function LegalPage() {
       </p>
 
       <h3 className="font-body font-semibold text-base text-sumi mt-8">
+        Series suggestions
+      </h3>
+      <p className="mt-2 font-body text-base text-sumi/80 leading-relaxed">
+        When you press "Suggest it", only your search term is sent to
+        api.pickup.moe, which passes it on to a private Discord channel
+        (Discord Inc., USA) so I see it. Your IP address and other details are
+        not sent along.
+      </p>
+
+      <h3 className="font-body font-semibold text-base text-sumi mt-8">
         Cover images
       </h3>
       <p className="mt-2 font-body text-base text-sumi/80 leading-relaxed">

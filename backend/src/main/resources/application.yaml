@@ -19,6 +19,7 @@ server:
 
 pickup:
   middleware-key: ${PICKUP_MIDDLEWARE_KEY:}
+  discord-webhook: ${PICKUP_DISCORD_WEBHOOK:}
 
 ---
 spring:

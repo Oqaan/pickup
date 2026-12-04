@@ -22,6 +22,7 @@ import CountUp from "../components/CountUp";
 import AdaptationProgress from "../components/AdaptationProgress";
 import SeasonPicker from "../components/SeasonPicker";
 import { issueUrl } from "../issue";
+import SuggestButton from "../components/SuggestButton";
 import { addRecent, saveSeason, savedSeason } from "../saved";
 
 // Desktop share dialogs are clunky, so only touch devices get the system menu
@@ -130,14 +131,7 @@ function SeriesView() {
             ← BACK TO SEARCH
           </Link>
           <span className="text-tone">·</span>
-          <a
-            href={issueUrl(`Suggest: ${slug}`)}
-            target="_blank"
-            rel="noreferrer"
-            className="text-sumi hover:text-jump"
-          >
-            SUGGEST IT
-          </a>
+          <SuggestButton query={(slug ?? "").replaceAll("-", " ")} />
         </div>
       </main>
     );
