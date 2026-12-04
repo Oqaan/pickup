@@ -7,7 +7,6 @@ import {
   seededList,
 } from "../api";
 import { cover } from "../cover";
-import { issueUrl } from "../issue";
 import {
   Link,
   useLocation,
@@ -17,6 +16,7 @@ import {
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useSeo } from "../useSeo";
 import SearchBar from "../components/SearchBar";
+import SuggestButton from "../components/SuggestButton";
 import Shelf from "../components/Shelf";
 import { isTyping } from "../keys";
 import { wordStartsFirst } from "../rank";
@@ -453,14 +453,11 @@ export default function HomePage() {
             Not in the database yet. Every entry is verified by hand, so the
             list grows a few series at a time.
           </p>
-          <a
-            href={issueUrl(`Suggest: ${query}`)}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-block mt-4 font-mono text-xs tracking-widest text-sumi hover:text-jump"
-          >
-            SUGGEST IT →
-          </a>
+          <SuggestButton
+            key={query}
+            query={query.trim()}
+            className="inline-block mt-4 font-mono text-xs tracking-widest"
+          />
         </div>
       )}
     </main>

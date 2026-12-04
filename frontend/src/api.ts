@@ -130,3 +130,12 @@ export function prefetchSeriesDetail(slug: string, season?: string) {
     })
     .catch(() => {});
 }
+
+export async function sendSuggestion(query: string): Promise<void> {
+  const res = await fetch(`${API_BASE}/api/suggestions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query }),
+  });
+  if (!res.ok) throw new Error(`Suggestion failed with ${res.status}`);
+}
