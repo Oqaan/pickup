@@ -39,6 +39,7 @@ function SeriesView() {
   );
   const [searchParams, setSearchParams] = useSearchParams();
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const reduceMotion = useReducedMotion();
   const navigate = useNavigate();
@@ -51,14 +52,14 @@ function SeriesView() {
   const backToSearch = cameFromApp ? (
     <button
       onClick={() => navigate(-1)}
-      className="font-mono text-xs tracking-widest text-ash hover:text-jump cursor-pointer"
+      className="py-3 -my-3 font-mono text-xs tracking-widest text-ash hover:text-jump cursor-pointer"
     >
       ← BACK
     </button>
   ) : (
     <Link
       to="/"
-      className="font-mono text-xs tracking-widest text-ash hover:text-jump"
+      className="inline-block py-3 -my-3 font-mono text-xs tracking-widest text-ash hover:text-jump"
     >
       ← BACK TO SEARCH
     </Link>
@@ -219,7 +220,9 @@ function SeriesView() {
   const seasonEnds = series.adaptations.map((a) => {
     if (a.caughtUp) return total;
     if (novel) return a.continueVolume ? a.continueVolume - 1 : null;
-    return a.lastCoveredChapter ?? (a.continueChapter ? a.continueChapter - 1 : null);
+    return (
+      a.lastCoveredChapter ?? (a.continueChapter ? a.continueChapter - 1 : null)
+    );
   });
   // Webtoons have no per-volume covers, so use the series cover instead of nothing
   const answerCover = current.coverUrl ?? series.coverUrl;
@@ -283,58 +286,80 @@ function SeriesView() {
   const copyLink = async () => {
     if (nativeShare) {
       await navigator
-        .share({ title: `${series.title}, after ${current.name}`, url: pageUrl })
+        .share({
+          title: `${series.title}, after ${current.name}`,
+          url: pageUrl,
+        })
         .catch(() => {});
       return;
     }
-    await navigator.clipboard.writeText(pageUrl);
+    try {
+      await navigator.clipboard.writeText(pageUrl);
+    } catch {
+      setCopyFailed(true);
+      return;
+    }
+    setCopyFailed(false);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
   const copyButton = (
-    <button
-      onClick={copyLink}
-      className="flex items-center gap-2 mt-6 font-mono text-xs tracking-widest text-sumi hover:text-jump cursor-pointer"
-    >
-      {nativeShare ? (
-        <svg
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
-          className="size-4"
-        >
-          <path d="M8 10V2M5 5l3-3 3 3M4 8H3v6h10V8h-1" />
-        </svg>
-      ) : copied ? (
-        <motion.svg
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          aria-hidden="true"
-          className="size-4 text-jump"
-          initial={reduceMotion ? false : { scale: 1.8, rotate: -12 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
-        >
-          <path d="M3 8.5l3 3 7-7" />
-        </motion.svg>
-      ) : (
-        <svg
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
-          className="size-4"
-        >
-          <path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.5 2.5 0 013.5 3.5L10.5 8M9 11.5l-1.2 1.2a2.5 2.5 0 01-3.5-3.5L5.5 8" />
-        </svg>
+    <>
+      <button
+        onClick={copyLink}
+        className="flex items-center gap-2 mt-3 py-3 -mb-3 font-mono text-xs tracking-widest text-sumi hover:text-jump cursor-pointer"
+      >
+        {nativeShare ? (
+          <svg
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            aria-hidden="true"
+            className="size-4"
+          >
+            <path d="M8 10V2M5 5l3-3 3 3M4 8H3v6h10V8h-1" />
+          </svg>
+        ) : copied ? (
+          <motion.svg
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+            className="size-4 text-jump"
+            initial={reduceMotion ? false : { scale: 1.8, rotate: -12 }}
+            animate={{ scale: 1, rotate: 0 }}
+            transition={{ duration: 0.35, ease: [0.2, 0, 0, 1] }}
+          >
+            <path d="M3 8.5l3 3 7-7" />
+          </motion.svg>
+        ) : (
+          <svg
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            aria-hidden="true"
+            className="size-4"
+          >
+            <path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.5 2.5 0 013.5 3.5L10.5 8M9 11.5l-1.2 1.2a2.5 2.5 0 01-3.5-3.5L5.5 8" />
+          </svg>
+        )}
+        {nativeShare
+          ? "SHARE"
+          : copied
+            ? "COPIED"
+            : copyFailed
+              ? "COPY FAILED"
+              : "COPY LINK"}
+      </button>
+      {copyFailed && (
+        <p className="mt-5 font-mono text-xs text-ash break-all select-all">
+          {pageUrl}
+        </p>
       )}
-      {nativeShare ? "SHARE" : copied ? "COPIED" : "COPY LINK"}
-    </button>
+    </>
   );
   const reportUrl = issueUrl(
     `Wrong chapter: ${series.title}, ${current.name}`,
@@ -561,7 +586,7 @@ function SeriesView() {
             href={reportUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-block mt-2 text-sumi hover:text-jump"
+            className="inline-block -mt-1 py-3 -mb-3 text-sumi hover:text-jump"
           >
             WRONG? REPORT IT
           </a>
