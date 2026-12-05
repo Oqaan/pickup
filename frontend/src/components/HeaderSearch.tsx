@@ -161,7 +161,8 @@ export default function HeaderSearch() {
               items[active] ? `header-search-${items[active].slug}` : undefined
             }
             enterKeyHint="go"
-            className="flex-1 min-w-0 font-body text-sm bg-transparent text-sumi placeholder:text-ash focus:outline-none"
+            // Under 16px iOS zooms the whole page in when the field gets focus
+            className="flex-1 min-w-0 font-body text-base sm:text-sm bg-transparent text-sumi placeholder:text-ash focus:outline-none"
           />
           {!open && (
             <kbd className="hidden sm:block font-mono text-xs leading-none text-ash border border-tone px-1.5 py-1">
