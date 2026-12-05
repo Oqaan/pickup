@@ -51,6 +51,7 @@ function readIsland<T>(id: string): T | null {
 // Empty in local dev, so requests stay relative and hit the Vite proxy.
 // In production, set to the backend's URL (e.g. https://api.pickup.moe).
 const API_BASE = import.meta.env.VITE_API_URL ?? "";
+const TIMEOUT_MS = 10_000;
 
 // Everything already downloaded, kept until the page is reloaded, so moving
 // between pages never asks the server for the same data twice
@@ -68,7 +69,9 @@ export const cachedSeriesDetail = (slug: string) =>
   detailValues.get(slug) ?? null;
 
 export function fetchSeriesList(): Promise<SeriesSummary[]> {
-  listCache ??= fetch(`${API_BASE}/api/series`)
+  listCache ??= fetch(`${API_BASE}/api/series`, {
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
     .then((res) => {
       if (!res.ok) throw new Error("Failed to load series");
       return res.json() as Promise<SeriesSummary[]>;
@@ -95,7 +98,9 @@ export function fetchSeriesDetail(slug: string): Promise<SeriesDetail> {
   const cached = detailCache.get(slug);
   if (cached) return cached;
 
-  const pending = fetch(`${API_BASE}/api/series/${slug}`)
+  const pending = fetch(`${API_BASE}/api/series/${slug}`, {
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  })
     .then((res) => {
       if (res.status === 404) throw new Error("not-found");
       if (!res.ok) throw new Error("Failed to load series");
@@ -136,6 +141,7 @@ export async function sendSuggestion(query: string): Promise<void> {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ query }),
+    signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`Suggestion failed with ${res.status}`);
 }

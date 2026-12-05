@@ -10,8 +10,12 @@ const API = "https://api.pickup.moe";
 
 // Crawlers reach the API from a few shared Vercel addresses, so the key lets them skip the rate limit
 const KEY = process.env.PICKUP_MIDDLEWARE_KEY;
+// Gives up quickly so a hanging API can't hold the page, React loads the data itself then
 const api = (path: string) =>
-  fetch(`${API}${path}`, KEY ? { headers: { "X-Pickup-Key": KEY } } : {});
+  fetch(`${API}${path}`, {
+    headers: KEY ? { "X-Pickup-Key": KEY } : {},
+    signal: AbortSignal.timeout(3000),
+  });
 
 const FRESH_MS = 15 * 60_000;
 const KEEP_SECONDS = 24 * 60 * 60;

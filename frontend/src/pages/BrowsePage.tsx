@@ -239,7 +239,7 @@ export default function BrowsePage() {
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-10 mt-10">
-        {visible.map((s) => (
+        {visible.map((s, i) => (
           <Link
             key={s.slug}
             to={`/anime/${s.slug}`}
@@ -253,7 +253,7 @@ export default function BrowsePage() {
                 <img
                   {...cover(s.coverUrl, [300, 600], COVER_SIZES)}
                   alt=""
-                  loading="lazy"
+                  loading={i < 5 ? "eager" : "lazy"}
                   className="w-full h-full object-cover"
                 />
               )}
