@@ -122,7 +122,7 @@ export default function HeaderSearch() {
         aria-label={open ? "Close search" : "Search a series"}
         aria-expanded={open}
         aria-controls="header-search-panel"
-        className={`sm:hidden p-[13px] -m-[13px] hover:text-jump cursor-pointer ${open ? "text-sumi" : "text-ash"}`}
+        className={`flex sm:hidden p-[13px] -m-[13px] hover:text-jump cursor-pointer ${open ? "text-sumi" : "text-ash"}`}
       >
         {open ? <CloseIcon /> : <SearchIcon size={18} />}
       </button>
