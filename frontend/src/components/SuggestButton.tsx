@@ -5,7 +5,7 @@ import { issueUrl } from "../issue";
 type Props = { query: string; className?: string };
 
 export default function SuggestButton({ query, className = "" }: Props) {
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "failed">(
+  const [state, setState] = useState<"idle" | "sent" | "failed">(
     "idle",
   );
 
@@ -27,14 +27,10 @@ export default function SuggestButton({ query, className = "" }: Props) {
   return (
     <button
       type="button"
-      // Not disabled while sending, a disabled button drops focus and that closes the header dropdown
       onClick={() => {
-        if (state === "sending") return;
-        setState("sending");
-        sendSuggestion(query).then(
-          () => setState("sent"),
-          () => setState("failed"),
-        );
+        // Shown before the server answers, a failure swaps in the GitHub fallback
+        setState("sent");
+        sendSuggestion(query).catch(() => setState("failed"));
       }}
       className={`${className} text-sumi hover:text-jump cursor-pointer`}
     >
