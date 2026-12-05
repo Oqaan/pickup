@@ -37,7 +37,7 @@ export default function SeasonPicker({
       if (!button) return;
       // The first placement must not slide in from nowhere
       const animate = placed.current && !reduceMotion;
-      top.style.transition = animate ? `clip-path 450ms ${GLIDE}` : "none";
+      top.style.transition = animate ? `clip-path 300ms ${GLIDE}` : "none";
       const right = wrap.offsetWidth - button.offsetLeft - button.offsetWidth;
       const bottom = wrap.offsetHeight - button.offsetTop - button.offsetHeight;
       top.style.clipPath = `inset(${button.offsetTop}px ${right}px ${bottom}px ${button.offsetLeft}px)`;
