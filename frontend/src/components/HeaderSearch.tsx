@@ -27,6 +27,7 @@ export default function HeaderSearch() {
   const [Fuse, setFuse] = useState<FuseModule | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
@@ -115,15 +116,18 @@ export default function HeaderSearch() {
       }}
     >
       <button
+        ref={toggleRef}
         type="button"
         onClick={() => (open ? close() : setOpen(true))}
-        aria-label="Search a series"
+        aria-label={open ? "Close search" : "Search a series"}
         aria-expanded={open}
-        className="sm:hidden text-ash hover:text-jump cursor-pointer"
+        aria-controls="header-search-panel"
+        className={`sm:hidden p-[13px] -m-[13px] hover:text-jump cursor-pointer ${open ? "text-sumi" : "text-ash"}`}
       >
-        <SearchIcon size={18} />
+        {open ? <CloseIcon /> : <SearchIcon size={18} />}
       </button>
       <div
+        id="header-search-panel"
         className={`${open ? "absolute inset-x-0 top-full bg-paper border-b border-tone px-6 py-3" : "hidden"} sm:block sm:static sm:p-0 sm:border-0 sm:bg-transparent`}
       >
         <label className="group flex items-center gap-2 h-9 px-3 border border-tone focus-within:border-sumi sm:w-64 cursor-text transition">
@@ -137,11 +141,20 @@ export default function HeaderSearch() {
             onChange={(e) => {
               setQuery(e.target.value);
               setActive(0);
+              setOpen(true);
             }}
             onKeyDown={(e) => {
               if (e.key === "Escape") {
+                // First clear the query, then close, and never strand the focus on the page body
+                if (query) {
+                  setQuery("");
+                  setActive(0);
+                  return;
+                }
                 close();
-                e.currentTarget.blur();
+                if (matchMedia("(max-width: 639px)").matches) {
+                  toggleRef.current?.focus();
+                }
               } else if (e.key === "ArrowDown" && items.length) {
                 e.preventDefault();
                 setActive((a) => (a + 1) % items.length);
@@ -206,7 +219,7 @@ export default function HeaderSearch() {
                     to={`/anime/${s.slug}`}
                     tabIndex={-1}
                     onClick={close}
-                    className={`flex items-center gap-3 px-3 py-2 ${i === active ? "text-jump" : "text-sumi"}`}
+                    className={`flex items-center gap-3 px-3 py-2 ${i === active ? "text-jump-deep bg-tone/20" : "text-sumi"}`}
                   >
                     <div className="w-8 aspect-2/3 shrink-0 bg-tone/30">
                       {s.coverUrl && (
@@ -245,6 +258,23 @@ function SearchIcon({ size }: { size: number }) {
     >
       <circle cx="10.5" cy="10.5" r="6.5" />
       <path d="M15.5 15.5L21 21" />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="square"
+      aria-hidden="true"
+    >
+      <path d="M6 6L18 18M18 6L6 18" />
     </svg>
   );
 }
