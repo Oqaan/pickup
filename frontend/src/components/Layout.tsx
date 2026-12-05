@@ -144,28 +144,28 @@ export default function Layout({ children }: Props) {
 
           <div className="font-mono text-xs tracking-widest uppercase text-ash mt-12 pt-6 border-t border-tone/50 flex flex-wrap gap-x-3 gap-y-3">
             <span className="w-full sm:w-auto">© 2026 pickup</span>
-            <span className="hidden sm:inline">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
             <Link
               to="/browse"
               className="relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump-deep"
             >
               Library
             </Link>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <Link
               to="/about"
               className="relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump-deep"
             >
               About
             </Link>
-            <span>·</span>
+            <span aria-hidden="true">·</span>
             <Link
               to="/legal"
               className="relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump-deep"
             >
               Legal
             </Link>
-            <span className="hidden sm:inline">·</span>
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
             <span className="w-full sm:w-auto text-balance">
               pickup hosts nothing, it only points you to the chapter
             </span>

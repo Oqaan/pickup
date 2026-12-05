@@ -34,11 +34,11 @@ export default function LegalPage() {
         <a href="#imprint" className={toc}>
           IMPRINT
         </a>
-        <span className="text-tone">·</span>
+        <span aria-hidden="true" className="text-tone">·</span>
         <a href="#privacy" className={toc}>
           PRIVACY POLICY
         </a>
-        <span className="text-tone">·</span>
+        <span aria-hidden="true" className="text-tone">·</span>
         <a href="#rights" className={toc}>
           YOUR RIGHTS
         </a>
@@ -126,7 +126,7 @@ export default function LegalPage() {
       </p>
       <h4 className={item}>Series suggestions</h4>
       <p className={body}>
-        When you press "Suggest it", only your search term is sent to
+        When you press “Suggest it”, only your search term is sent to
         api.pickup.moe, which passes it on to a private Discord channel (Discord
         Inc., USA) so I see it. Your IP address and other details are not sent
         along.
@@ -201,7 +201,7 @@ export default function LegalPage() {
           {EMAIL}
         </a>
         . You can also complain to the Austrian Data Protection Authority
-        (Datenschutzbehörde, Barichgasse 40-42, 1030 Vienna,{" "}
+        (Datenschutzbehörde, Barichgasse 40–42, 1030 Vienna,{" "}
         <a
           href="https://www.dsb.gv.at"
           target="_blank"

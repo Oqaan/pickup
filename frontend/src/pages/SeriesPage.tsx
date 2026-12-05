@@ -142,7 +142,7 @@ function SeriesView() {
       <main className="max-w-2xl mx-auto px-6 pt-12 pb-0">
         <p className="font-mono text-xs tracking-widest text-ash">NOT FOUND</p>
         <h1 className="font-display text-notice text-sumi mt-3">
-          No entry for "{slug}" yet.
+          No entry for “{slug}” yet.
         </h1>
         <p className="font-body text-base text-sumi/70 mt-4 max-w-md leading-relaxed">
           This one isn't in the database. The list grows by hand, one verified
@@ -377,10 +377,18 @@ function SeriesView() {
               : "COPY LINK"}
       </button>
       {copyFailed && (
-        <p className="mt-5 font-mono text-xs text-ash break-all select-all">
-          {pageUrl}
+        <p className="mt-5 font-mono text-xs text-ash">
+          Copy it from here:{" "}
+          <span className="text-sumi break-all select-all">{pageUrl}</span>
         </p>
       )}
+      <span role="status" className="sr-only">
+        {copied
+          ? "Link copied"
+          : copyFailed
+            ? "Couldn't copy the link, it's shown below"
+            : ""}
+      </span>
     </>
   );
   const reportUrl = issueUrl(
@@ -397,9 +405,9 @@ function SeriesView() {
   const readingLinks =
     series.readingLinks.length > 0 ? (
       <>
-        <p className="font-mono text-xs tracking-widest text-ash">
+        <h2 className="font-mono text-xs tracking-widest text-ash">
           WHERE TO READ
-        </p>
+        </h2>
         <div className="flex flex-wrap gap-3 mt-4">
           {series.readingLinks.map((l) => (
             <a
@@ -460,23 +468,27 @@ function SeriesView() {
           </p>
         )}
 
-        <p className="font-mono text-xs tracking-widest text-ash mt-12 sm:mt-16">
+        <h2
+          id="season-picker-label"
+          className="font-mono text-xs tracking-widest text-ash mt-12 sm:mt-16"
+        >
           HOW FAR HAVE YOU WATCHED?
-        </p>
+        </h2>
 
         <SeasonPicker
           names={seasonNames}
           selected={selected}
           onPick={pickSeason}
+          labelledBy="season-picker-label"
         />
 
         <div className="mt-12 sm:mt-16 pt-8 border-t border-tone flex flex-col sm:flex-row gap-6 sm:gap-8 sm:items-start relative">
           <div className="flex-1 min-w-0">
             {current.caughtUp ? (
               <>
-                <p className="font-mono text-xs tracking-widest text-ash">
+                <h2 className="font-mono text-xs tracking-widest text-ash">
                   NOTHING LEFT
-                </p>
+                </h2>
                 <p
                   ref={answerRef}
                   className="font-display text-answer-prose text-sumi text-balance mt-3 scroll-mb-6"
@@ -503,9 +515,9 @@ function SeriesView() {
               </>
             ) : answer ? (
               <>
-                <p className="font-mono text-xs tracking-widest text-ash">
+                <h2 className="font-mono text-xs tracking-widest text-ash">
                   START READING AT
-                </p>
+                </h2>
                 <p
                   ref={answerRef}
                   className="font-display text-answer text-jump mt-3 scroll-mb-6"
@@ -521,7 +533,7 @@ function SeriesView() {
                     `Volume ${current.continueVolume} · `}
                   {current.name}
                   {current.episodeStart && current.episodeEnd
-                    ? ` · Episodes ${current.episodeStart}-${current.episodeEnd}`
+                    ? ` · Episodes ${current.episodeStart}–${current.episodeEnd}`
                     : current.episodes && ` · ${current.episodes} episodes`}
                 </p>
                 {notes}
@@ -549,9 +561,9 @@ function SeriesView() {
               </>
             ) : (
               <>
-                <p className="font-mono text-xs tracking-widest text-ash">
+                <h2 className="font-mono text-xs tracking-widest text-ash">
                   NO STARTING POINT
-                </p>
+                </h2>
                 <p
                   ref={answerRef}
                   className="font-display text-answer-prose text-sumi text-balance mt-3 scroll-mb-6"
@@ -636,9 +648,9 @@ function SeriesView() {
 
       {related.length > 0 && (
         <section className="mt-16 sm:mt-24 pt-8 border-t border-tone lg:col-span-2">
-          <p className="font-mono text-xs tracking-widest text-ash">
+          <h2 className="font-mono text-xs tracking-widest text-ash">
             MORE SERIES
-          </p>
+          </h2>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 mt-4">
             {related.map((s, i) => (
               <Link
