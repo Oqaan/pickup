@@ -54,29 +54,35 @@ export default function SeasonPicker({ names, selected, onPick }: Props) {
             key={name}
             onClick={() => onPick(i)}
             onKeyDown={(e) => {
-              const step =
-                e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-              const next = i + step;
-              if (!step || next < 0 || next >= names.length) return;
+              const next =
+                e.key === "ArrowRight"
+                  ? i + 1
+                  : e.key === "ArrowLeft"
+                    ? i - 1
+                    : e.key === "Home"
+                      ? 0
+                      : e.key === "End"
+                        ? names.length - 1
+                        : -1;
+              if (next < 0 || next >= names.length || next === i) return;
               e.preventDefault();
               onPick(next);
               box.current?.querySelectorAll("button")[next]?.focus();
             }}
             aria-pressed={i === selected}
+            // One stop for the whole row, the arrow keys move inside it
+            tabIndex={i === selected ? 0 : -1}
             className={`${CELL} cursor-pointer transition-colors ${
               i < selected
-                ? "border-dashed border-sumi text-ash hover:text-jump"
+                ? "border-tone text-sumi shadow-[inset_0_-3px_0_var(--color-sumi)] hover:border-sumi hover:text-jump"
                 : i === selected
                   ? "border-sumi text-sumi"
                   : "border-tone text-ash hover:border-sumi hover:text-jump"
             }`}
           >
             {/* Same padding on both layers, so the black copy stays on top of its cell */}
-            <span
-              className={`px-1 py-px ${i < selected ? "line-through decoration-sumi decoration-[1.5px]" : ""}`}
-            >
-              {name}
-            </span>
+            <span className="px-1 py-px">{name}</span>
+            {i < selected && <span className="sr-only">, watched</span>}
           </button>
         ))}
       </div>

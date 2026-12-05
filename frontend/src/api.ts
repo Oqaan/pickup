@@ -1,4 +1,9 @@
-import type { NewSeason, SeriesDetail, SeriesSummary } from "./types";
+import type {
+  Adaptation,
+  NewSeason,
+  SeriesDetail,
+  SeriesSummary,
+} from "./types";
 import { ANSWER_COVER_SIZES, warmCover } from "./cover";
 
 // The series the middleware left in the page, when it's the one we want. It's
@@ -128,7 +133,7 @@ export function prefetchSeriesDetail(slug: string, season?: string) {
       // Warm the cover of the season the page opens on, so the click doesn't wait on a cold fetch
       const opens =
         detail.adaptations.find((a) => a.name === season) ??
-        detail.adaptations[0];
+        detail.adaptations[defaultSeason(detail.adaptations)];
       const url = opens?.coverUrl ?? detail.coverUrl;
       if (!url) return;
       warmCover(url, [200, 400], ANSWER_COVER_SIZES);
@@ -144,4 +149,13 @@ export async function sendSuggestion(query: string): Promise<void> {
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`Suggestion failed with ${res.status}`);
+}
+
+// Most visitors come straight from the newest finale, so that season opens first
+export function defaultSeason(adaptations: Adaptation[]) {
+  for (let i = adaptations.length - 1; i >= 0; i--) {
+    const a = adaptations[i];
+    if (a.caughtUp || a.continueChapter || a.continueVolume) return i;
+  }
+  return 0;
 }

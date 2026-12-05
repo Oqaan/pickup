@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Link,
   useLocation,
@@ -10,6 +10,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { SeriesDetail } from "../types";
 import {
   cachedSeriesDetail,
+  defaultSeason,
   fetchSeriesDetail,
   prefetchSeriesDetail,
   primeSeriesDetail,
@@ -101,9 +102,30 @@ function SeriesView() {
       .catch((e: Error) => setError(e.message));
   }, [slug]);
 
+  const retry = () => {
+    if (!slug) return;
+    setError(null);
+    fetchSeriesDetail(slug)
+      .then(setSeries)
+      .catch((e: Error) => setError(e.message));
+  };
+
   useEffect(() => {
     if (series) addRecent(series.slug);
   }, [series]);
+
+  const answerRef = useRef<HTMLParagraphElement>(null);
+  const picked = useRef(false);
+  const pickedIndex = searchParams.get("season");
+  // A long season list can push the answer below the screen, so bring it back after a pick
+  useEffect(() => {
+    if (!picked.current) return;
+    picked.current = false;
+    answerRef.current?.scrollIntoView({
+      block: "nearest",
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  }, [pickedIndex, reduceMotion]);
 
   // Warm the other seasons' covers so switching between them stays instant
   useEffect(() => {
@@ -147,15 +169,22 @@ function SeriesView() {
           Couldn't load this one.
         </h1>
         <p className="font-body text-base text-sumi/70 mt-4 max-w-md leading-relaxed">
-          Try reloading the page. If it keeps happening, something's off on my
-          end.
+          It might just be a slow connection. If it keeps happening,
+          something's off on my end.
         </p>
-        <Link
-          to="/"
-          className="inline-block mt-8 font-mono text-xs tracking-widest text-sumi hover:text-jump"
-        >
-          ← BACK TO SEARCH
-        </Link>
+        <div className="flex gap-4 mt-8 font-mono text-xs tracking-widest">
+          <button
+            type="button"
+            onClick={retry}
+            className="text-sumi hover:text-jump cursor-pointer"
+          >
+            TRY AGAIN →
+          </button>
+          <span className="text-tone">·</span>
+          <Link to="/" className="text-sumi hover:text-jump">
+            ← BACK TO SEARCH
+          </Link>
+        </div>
       </main>
     );
   }
@@ -196,13 +225,14 @@ function SeriesView() {
   // A shared link wins over the season picked on an earlier visit
   const wanted = searchParams.get("season") ?? savedSeason(series.slug);
   const linked = series.adaptations.findIndex((a) => a.name === wanted);
-  const selected = Math.max(linked, 0);
+  const fallback = defaultSeason(series.adaptations);
+  const selected = linked >= 0 ? linked : fallback;
   const pickSeason = (i: number) => {
-    saveSeason(series.slug, i === 0 ? null : series.adaptations[i].name);
-    setSearchParams(i === 0 ? {} : { season: series.adaptations[i].name }, {
-      replace: true,
-      preventScrollReset: true,
-    });
+    const name = series.adaptations[i].name;
+    saveSeason(series.slug, i === fallback ? null : name);
+    const next: Record<string, string> = i === fallback ? {} : { season: name };
+    picked.current = true;
+    setSearchParams(next, { replace: true, preventScrollReset: true });
   };
   const current = series.adaptations[selected];
   const seasonNames = series.adaptations.map((a) => a.name);
@@ -229,7 +259,7 @@ function SeriesView() {
     series.totalVolumes;
 
   const notes = current.notes ? (
-    <p className="font-body text-sm text-sumi/70 mt-4 max-w-prose leading-relaxed">
+    <p className="font-body text-sm text-sumi/70 mt-4 max-w-prose leading-relaxed text-pretty">
       {current.notes}
     </p>
   ) : null;
@@ -250,11 +280,6 @@ function SeriesView() {
               className="w-full aspect-2/3 object-cover bg-tone/30"
             />
           </div>
-          {current.continueVolume && (
-            <p className="font-mono text-xs text-ash mt-2 text-center">
-              Vol. {current.continueVolume}
-            </p>
-          )}
         </motion.div>
       )}
     </AnimatePresence>
@@ -276,7 +301,10 @@ function SeriesView() {
         : "no starting point";
   const pageUrl =
     `https://pickup.moe/anime/${series.slug}` +
-    (selected === 0 ? "" : `?season=${encodeURIComponent(current.name)}`);
+    // Explicit, so a shared link keeps its answer after a newer season is added
+    (series.adaptations.length > 1
+      ? `?season=${encodeURIComponent(current.name)}`
+      : "");
   const copyLink = async () => {
     if (nativeShare) {
       await navigator
@@ -366,12 +394,59 @@ function SeriesView() {
     ].join("\n"),
   );
 
+  const readingLinks =
+    series.readingLinks.length > 0 ? (
+      <>
+        <p className="font-mono text-xs tracking-widest text-ash">
+          WHERE TO READ
+        </p>
+        <div className="flex flex-wrap gap-3 mt-4">
+          {series.readingLinks.map((l) => (
+            <a
+              key={l.url}
+              href={l.url}
+              target="_blank"
+              rel="noreferrer"
+              className="font-body text-sm px-4 py-2 border border-tone text-sumi hover:bg-sumi hover:border-sumi hover:text-paper transition"
+            >
+              {l.label}
+            </a>
+          ))}
+        </div>
+      </>
+    ) : null;
+
+  const verified = (
+    <div className="shrink-0 font-mono text-xs tracking-widest text-right">
+      {series.verifiedAt && (
+        <p className="text-ash">
+          VERIFIED{" "}
+          {new Date(series.verifiedAt).toLocaleDateString("en-US", {
+            month: "short",
+            year: "numeric",
+            // Plain dates parse as UTC, so local time can show the day before
+            timeZone: "UTC",
+          })}
+        </p>
+      )}
+      <a
+        href={reportUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="inline-block -mt-1 py-3 -mb-3 text-sumi hover:text-jump"
+      >
+        WRONG? REPORT IT
+      </a>
+    </div>
+  );
+
   return (
     <main className="max-w-2xl lg:max-w-6xl mx-auto px-6 pt-12 pb-0 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-x-16">
       <div className="lg:col-start-2">
         <div className="mb-8">{backToSearch}</div>
         <h1 className="font-display text-title text-sumi">{series.title}</h1>
-        {series.titleNative && (
+        {series.titleNative &&
+          series.titleNative.toLowerCase() !== series.title.toLowerCase() && (
           <p className="font-jp text-sm text-ash mt-2">{series.titleNative}</p>
         )}
         {series.aliases && series.aliases.length > 0 && (
@@ -380,7 +455,7 @@ function SeriesView() {
           </p>
         )}
         {series.notes && (
-          <p className="font-body text-sm text-sumi/70 mt-4 max-w-prose leading-relaxed">
+          <p className="font-body text-sm text-sumi/70 mt-4 max-w-prose leading-relaxed text-pretty">
             {series.notes}
           </p>
         )}
@@ -402,13 +477,17 @@ function SeriesView() {
                 <p className="font-mono text-xs tracking-widest text-ash">
                   NOTHING LEFT
                 </p>
-                <p className="font-display text-answer-prose text-sumi text-balance mt-3">
+                <p
+                  ref={answerRef}
+                  className="font-display text-answer-prose text-sumi text-balance mt-3 scroll-mb-6"
+                >
                   You're all caught up.
                 </p>
                 <p className="font-body text-sm text-sumi/70 mt-4 max-w-prose leading-relaxed">
                   The anime covers the {novel ? "light novel" : "manga"} through
                   to the end.
                 </p>
+                {notes}
                 {total && (
                   <AdaptationProgress
                     covered={total}
@@ -421,18 +500,20 @@ function SeriesView() {
                     unit={novel ? "volume" : "chapter"}
                   />
                 )}
-                {notes}
               </>
             ) : answer ? (
               <>
                 <p className="font-mono text-xs tracking-widest text-ash">
                   START READING AT
                 </p>
-                <p className="font-display text-answer text-jump mt-3">
-                  <CountUp value={answer} />
-                  <span className="font-body text-base text-sumi ml-3">
+                <p
+                  ref={answerRef}
+                  className="font-display text-answer text-jump mt-3 scroll-mb-6"
+                >
+                  <span className="font-body text-base text-sumi mr-3">
                     {novel ? "volume" : "chapter"}
                   </span>
+                  <CountUp value={answer} />
                 </p>
                 <p className="font-mono text-xs text-sumi mt-4">
                   {!novel &&
@@ -443,6 +524,7 @@ function SeriesView() {
                     ? ` · Episodes ${current.episodeStart}-${current.episodeEnd}`
                     : current.episodes && ` · ${current.episodes} episodes`}
                 </p>
+                {notes}
                 {total && (
                   <AdaptationProgress
                     covered={
@@ -464,20 +546,32 @@ function SeriesView() {
                     ANIME ORIGINAL STORY
                   </p>
                 )}
-                {notes}
               </>
             ) : (
               <>
                 <p className="font-mono text-xs tracking-widest text-ash">
                   NO STARTING POINT
                 </p>
-                <p className="font-display text-answer-prose text-sumi text-balance mt-3">
+                <p
+                  ref={answerRef}
+                  className="font-display text-answer-prose text-sumi text-balance mt-3 scroll-mb-6"
+                >
                   Not a continuation point.
                 </p>
                 {notes}
               </>
             )}
             {copyButton}
+            <div className="mt-10 pt-8 border-t border-tone flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
+              <div>{readingLinks}</div>
+              {verified}
+            </div>
+            <p aria-live="polite" className="sr-only">
+              {current.name}:{" "}
+              {current.caughtUp
+                ? "you're all caught up"
+                : `start reading at ${shownAnswer}`}
+            </p>
           </div>
 
           {answerCoverBlock("w-44 sm:w-40 shrink-0 lg:hidden")}
@@ -539,53 +633,6 @@ function SeriesView() {
           </dl>
         )}
       </aside>
-
-      <div className="mt-12 sm:mt-16 pt-8 border-t border-tone flex items-start justify-between gap-6 max-w-2xl lg:col-start-2">
-        <div>
-          {series.readingLinks.length > 0 && (
-            <>
-              <p className="font-mono text-xs tracking-widest text-ash">
-                WHERE TO READ
-              </p>
-              <div className="flex flex-wrap gap-3 mt-4">
-                {series.readingLinks.map((l) => (
-                  <a
-                    key={l.url}
-                    href={l.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="font-body text-sm px-4 py-2 border border-tone text-sumi hover:bg-sumi hover:border-sumi hover:text-paper transition"
-                  >
-                    {l.label}
-                  </a>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-
-        <div className="shrink-0 text-right font-mono text-xs tracking-widest">
-          {series.verifiedAt && (
-            <p className="text-ash">
-              VERIFIED{" "}
-              {new Date(series.verifiedAt).toLocaleDateString("en-US", {
-                month: "short",
-                year: "numeric",
-                // Plain dates parse as UTC, so local time can show the day before
-                timeZone: "UTC",
-              })}
-            </p>
-          )}
-          <a
-            href={reportUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-block -mt-1 py-3 -mb-3 text-sumi hover:text-jump"
-          >
-            WRONG? REPORT IT
-          </a>
-        </div>
-      </div>
 
       {related.length > 0 && (
         <section className="mt-16 sm:mt-24 pt-8 border-t border-tone lg:col-span-2">
