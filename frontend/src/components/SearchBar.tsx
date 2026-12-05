@@ -16,17 +16,17 @@ export default function SearchBar({
   ref,
 }: Props) {
   return (
-    <label className="group flex items-center gap-3 h-12 px-4 border border-tone focus-within:border-sumi cursor-text transition">
+    <label className="group flex items-center gap-3 h-14 px-4 border border-sumi focus-within:ring-1 focus-within:ring-sumi cursor-text transition">
       <svg
-        width="18"
-        height="18"
+        width="20"
+        height="20"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
         strokeWidth="2.5"
         strokeLinecap="square"
         aria-hidden="true"
-        className="shrink-0 text-ash group-focus-within:text-sumi transition"
+        className="shrink-0 text-sumi"
       >
         <circle cx="10.5" cy="10.5" r="6.5" />
         <path d="M15.5 15.5L21 21" />
@@ -47,7 +47,7 @@ export default function SearchBar({
         placeholder="Search a series"
         aria-label="Search a series"
         enterKeyHint="search"
-        className="flex-1 min-w-0 font-body text-base bg-transparent text-sumi placeholder:text-ash focus:outline-none"
+        className="flex-1 min-w-0 font-body text-lg bg-transparent text-sumi placeholder:text-ash focus:outline-none"
       />
       {value && (
         <button

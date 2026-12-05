@@ -109,6 +109,7 @@ export default function HomePage() {
   };
 
   const searchRef = useRef<HTMLInputElement>(null);
+  const searchBoxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -276,7 +277,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="mt-8 sm:mt-10">
+      <div ref={searchBoxRef} className="mt-8 sm:mt-10 scroll-mt-4">
         <SearchBar
           ref={searchRef}
           value={query}
@@ -285,7 +286,16 @@ export default function HomePage() {
             // A new query is a new list, so it starts at the first page again
             setSearchShown(PER_PAGE);
           }}
-          onFocus={() => setWantsFuse(true)}
+          onFocus={() => {
+            setWantsFuse(true);
+            // The phone keyboard would otherwise cover the results below the hero
+            if (window.matchMedia("(max-width: 639px)").matches) {
+              searchBoxRef.current?.scrollIntoView({
+                block: "start",
+                behavior: reduceMotion ? "auto" : "smooth",
+              });
+            }
+          }}
           onClear={() => {
             setQuery("");
             setSearchShown(PER_PAGE);
