@@ -41,6 +41,13 @@
   }
 }
 
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-jump);
+    outline-offset: 3px;
+  }
+}
+
 /* Reserve scrollbar width even when a page doesn't scroll, so page doesn't shift around when switching */
 html {
   scrollbar-gutter: stable;
