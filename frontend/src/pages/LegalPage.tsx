@@ -5,13 +5,13 @@ const OWNER = "Okan Altun";
 const TOWN = "Vienna";
 const EMAIL = "hey@pickup.moe";
 
-const link = "text-sumi hover:text-jump underline underline-offset-4";
+const link = "text-sumi hover:text-jump-deep underline underline-offset-4";
 const group =
   "font-mono text-xs tracking-widest text-ash mt-14 pt-6 border-t border-tone/50 scroll-mt-6";
 const item = "font-body font-semibold text-base text-sumi mt-8";
 const body = "mt-2 font-body text-base text-sumi/80 leading-relaxed";
 const toc =
-  "relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump";
+  "relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump-deep";
 
 export default function LegalPage() {
   useSeo({

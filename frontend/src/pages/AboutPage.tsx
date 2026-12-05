@@ -59,7 +59,7 @@ export default function AboutPage() {
             href="https://mangadex.org"
             target="_blank"
             rel="noreferrer"
-            className="text-sumi hover:text-jump underline underline-offset-4"
+            className="text-sumi hover:text-jump-deep underline underline-offset-4"
           >
             MangaDex
           </a>
@@ -69,7 +69,7 @@ export default function AboutPage() {
             href="https://myanimelist.net"
             target="_blank"
             rel="noreferrer"
-            className="text-sumi hover:text-jump underline underline-offset-4"
+            className="text-sumi hover:text-jump-deep underline underline-offset-4"
           >
             MyAnimeList
           </a>
@@ -85,14 +85,14 @@ export default function AboutPage() {
             href="https://github.com/Oqaan/pickup"
             target="_blank"
             rel="noreferrer"
-            className="text-sumi hover:text-jump underline underline-offset-4"
+            className="text-sumi hover:text-jump-deep underline underline-offset-4"
           >
             GitHub
           </a>
           . Who runs it and how your data is handled is on the{" "}
           <Link
             to="/legal"
-            className="text-sumi hover:text-jump underline underline-offset-4"
+            className="text-sumi hover:text-jump-deep underline underline-offset-4"
           >
             legal page
           </Link>

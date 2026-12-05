@@ -14,7 +14,7 @@ export default function NotFoundPage() {
       </p>
       <Link
         to="/"
-        className="inline-block mt-8 font-mono text-xs tracking-widest text-sumi hover:text-jump"
+        className="inline-block mt-8 font-mono text-xs tracking-widest text-sumi hover:text-jump-deep"
       >
         BACK TO SEARCH
       </Link>
