@@ -1574,7 +1574,6 @@
   startYear: 2018
   publicationStatus: FINISHED
   totalChapters: 200
-  totalVolumes: 15
   verifiedAt: 2026-08-25
   notes: "The main story ends with chapter 179. Chapters 180 to 200 are a side story set after it."
   readingLinks:
@@ -1586,14 +1585,12 @@
       episodes: 12
       sortOrder: 1
       continueChapter: 46
-      continueVolume: 4
       lastCoveredChapter: 45
       coverUrl: https://res.cloudinary.com/m8pa4ern/image/upload/v1787648851/pickup/covers/solo-leveling-65e2a690aba.webp
     - name: "Season 2: Arise from the Shadow"
       episodes: 13
       sortOrder: 2
       continueChapter: 111
-      continueVolume: 8
       lastCoveredChapter: 110
       coverUrl: https://res.cloudinary.com/m8pa4ern/image/upload/v1787648852/pickup/covers/solo-leveling-409792b5601.webp
 
