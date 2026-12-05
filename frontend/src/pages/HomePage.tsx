@@ -248,9 +248,10 @@ export default function HomePage() {
               <Link
                 key={s.slug}
                 to={`/anime/${s.slug}`}
-                aria-label={s.title}
+                // Ranks 1 to 3 repeat right below, so keyboards and screen readers skip the fan
+                tabIndex={-1}
+                aria-hidden="true"
                 onPointerEnter={() => prefetchSeriesDetail(s.slug)}
-                onFocus={() => prefetchSeriesDetail(s.slug)}
                 className="absolute top-0 w-32 transition duration-200 hover:-translate-y-1"
                 style={place}
               >
@@ -379,7 +380,7 @@ export default function HomePage() {
                     {...(animated && {
                       layout: reduceMotion ? false : ("position" as const),
                       variants: card,
-                      exit: { opacity: 0 },
+                      exit: { opacity: 0, transition: { duration: 0.15 } },
                       transition: reduceMotion
                         ? { duration: 0 }
                         : { duration: 0.25, ease: [0.2, 0, 0, 1] as const },
@@ -425,7 +426,7 @@ export default function HomePage() {
                           </span>
                         )}
                       </div>
-                      <p className="font-body text-sm text-sumi group-hover:text-jump mt-3 leading-snug">
+                      <p className="font-body text-sm text-sumi group-hover:text-jump-deep mt-3 leading-normal">
                         {s.title}
                       </p>
                     </Link>
@@ -440,7 +441,7 @@ export default function HomePage() {
       {searching && remaining > 0 && (
         <button
           onClick={() => setSearchShown((n) => n + STEP)}
-          className="w-full border-t border-tone mt-10 pt-6 font-mono text-xs tracking-widest text-ash hover:text-jump cursor-pointer"
+          className="w-full border-t border-tone mt-10 pt-6 font-mono text-xs tracking-widest text-ash hover:text-jump-deep cursor-pointer"
         >
           {remaining <= STEP
             ? `SHOW ALL ${results.length} RESULTS`
@@ -451,9 +452,9 @@ export default function HomePage() {
       {!searching && !loading && (
         <Link
           to="/browse"
-          className="block w-full border-t border-tone mt-10 pt-6 text-center font-mono text-xs tracking-widest text-ash hover:text-jump"
+          className="block w-full border-t border-tone mt-10 pt-6 text-center font-mono text-xs tracking-widest text-ash hover:text-jump-deep"
         >
-          SEE ALL {series.length} SERIES →
+          BROWSE ALL {series.length} SERIES →
         </Link>
       )}
 
@@ -471,7 +472,7 @@ export default function HomePage() {
             />
             <Link
               to="/browse"
-              className="font-mono text-xs tracking-widest text-ash hover:text-jump"
+              className="font-mono text-xs tracking-widest text-ash hover:text-jump-deep"
             >
               BROWSE ALL {series.length} SERIES →
             </Link>

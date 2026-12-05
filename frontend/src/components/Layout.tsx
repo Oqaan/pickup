@@ -19,7 +19,7 @@ export default function Layout({ children }: Props) {
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link
             to="/"
-            className="relative after:absolute after:-inset-x-2 after:-inset-y-2.5 font-display text-section text-sumi hover:text-jump"
+            className="relative after:absolute after:-inset-x-2 after:-inset-y-2.5 font-display text-section text-sumi hover:text-jump-deep"
           >
             pickup
           </Link>
@@ -30,7 +30,7 @@ export default function Layout({ children }: Props) {
             <NavLink
               to="/browse"
               className={({ isActive }) =>
-                `relative after:absolute after:-inset-x-2 after:-inset-y-2 font-mono text-xs tracking-widest py-1 border-y-2 border-transparent hover:text-jump ${isActive ? "text-sumi border-b-jump" : "text-ash"}`
+                `relative after:absolute after:-inset-x-2 after:-inset-y-2 font-mono text-xs tracking-widest py-1 border-y-2 border-transparent hover:text-jump-deep ${isActive ? "text-sumi border-b-jump" : "text-ash"}`
               }
             >
               LIBRARY
@@ -38,7 +38,7 @@ export default function Layout({ children }: Props) {
             <NavLink
               to="/about"
               className={({ isActive }) =>
-                `relative after:absolute after:-inset-x-2 after:-inset-y-2 font-mono text-xs tracking-widest py-1 border-y-2 border-transparent hover:text-jump ${isActive ? "text-sumi border-b-jump" : "text-ash"}`
+                `relative after:absolute after:-inset-x-2 after:-inset-y-2 font-mono text-xs tracking-widest py-1 border-y-2 border-transparent hover:text-jump-deep ${isActive ? "text-sumi border-b-jump" : "text-ash"}`
               }
             >
               ABOUT
@@ -73,7 +73,7 @@ export default function Layout({ children }: Props) {
                     href="https://mangadex.org"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sumi underline decoration-tone underline-offset-4 hover:text-jump hover:decoration-jump"
+                    className="text-sumi underline decoration-tone underline-offset-4 hover:text-jump-deep hover:decoration-jump"
                   >
                     MangaDex
                   </a>{" "}
@@ -85,7 +85,7 @@ export default function Layout({ children }: Props) {
                     href="https://myanimelist.net"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sumi underline decoration-tone underline-offset-4 hover:text-jump hover:decoration-jump"
+                    className="text-sumi underline decoration-tone underline-offset-4 hover:text-jump-deep hover:decoration-jump"
                   >
                     MyAnimeList
                   </a>
@@ -103,7 +103,7 @@ export default function Layout({ children }: Props) {
                     href="https://github.com/Oqaan/pickup/issues/new"
                     target="_blank"
                     rel="noreferrer"
-                    className="relative after:absolute after:-inset-x-1 after:-inset-y-2 sm:after:-inset-y-1 text-sumi hover:text-jump"
+                    className="relative after:absolute after:-inset-x-1 after:-inset-y-2 sm:after:-inset-y-1 text-sumi hover:text-jump-deep"
                   >
                     Report a wrong chapter
                   </a>
@@ -113,7 +113,7 @@ export default function Layout({ children }: Props) {
                     href="https://github.com/Oqaan/pickup/issues/new"
                     target="_blank"
                     rel="noreferrer"
-                    className="relative after:absolute after:-inset-x-1 after:-inset-y-2 sm:after:-inset-y-1 text-sumi hover:text-jump"
+                    className="relative after:absolute after:-inset-x-1 after:-inset-y-2 sm:after:-inset-y-1 text-sumi hover:text-jump-deep"
                   >
                     Suggest a series
                   </a>
@@ -123,7 +123,7 @@ export default function Layout({ children }: Props) {
                     href="https://discord.com/users/692075007274254417"
                     target="_blank"
                     rel="noreferrer"
-                    className="relative after:absolute after:-inset-x-1 after:-inset-y-2 sm:after:-inset-y-1 text-sumi hover:text-jump"
+                    className="relative after:absolute after:-inset-x-1 after:-inset-y-2 sm:after:-inset-y-1 text-sumi hover:text-jump-deep"
                   >
                     Contact me on Discord
                   </a>
@@ -133,7 +133,7 @@ export default function Layout({ children }: Props) {
                     href="https://github.com/Oqaan/pickup"
                     target="_blank"
                     rel="noreferrer"
-                    className="relative after:absolute after:-inset-x-1 after:-inset-y-2 sm:after:-inset-y-1 text-sumi hover:text-jump"
+                    className="relative after:absolute after:-inset-x-1 after:-inset-y-2 sm:after:-inset-y-1 text-sumi hover:text-jump-deep"
                   >
                     Source on GitHub
                   </a>
@@ -147,21 +147,21 @@ export default function Layout({ children }: Props) {
             <span className="hidden sm:inline">·</span>
             <Link
               to="/browse"
-              className="relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump"
+              className="relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump-deep"
             >
               Library
             </Link>
             <span>·</span>
             <Link
               to="/about"
-              className="relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump"
+              className="relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump-deep"
             >
               About
             </Link>
             <span>·</span>
             <Link
               to="/legal"
-              className="relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump"
+              className="relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump-deep"
             >
               Legal
             </Link>

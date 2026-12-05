@@ -16,7 +16,7 @@ export default function SearchBar({
   ref,
 }: Props) {
   return (
-    <label className="group flex items-center gap-3 h-14 px-4 border border-sumi focus-within:ring-1 focus-within:ring-sumi cursor-text transition">
+    <label className="group flex items-center gap-3 h-14 px-4 border border-sumi focus-within:outline-2 focus-within:outline-offset-3 focus-within:outline-jump cursor-text transition">
       <svg
         width="20"
         height="20"

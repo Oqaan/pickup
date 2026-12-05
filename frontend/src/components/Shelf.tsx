@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useReducedMotion } from "motion/react";
 import { cover } from "../cover";
 import { prefetchSeriesDetail } from "../api";
 
@@ -65,6 +66,7 @@ export default function Shelf({
   const row = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const track = () => {
     const el = row.current;
@@ -76,7 +78,7 @@ export default function Shelf({
   const scroll = (dir: 1 | -1) =>
     row.current?.scrollBy({
       left: dir * row.current.clientWidth,
-      behavior: "smooth",
+      behavior: reduceMotion ? "auto" : "smooth",
     });
 
   return (
@@ -118,7 +120,7 @@ export default function Shelf({
                 />
               )}
             </div>
-            <p className="font-body text-sm text-sumi group-hover:text-jump mt-3 leading-snug">
+            <p className="font-body text-sm text-sumi group-hover:text-jump-deep mt-3 leading-normal">
               {c.title}
             </p>
             {c.tag && (
