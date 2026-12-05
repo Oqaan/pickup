@@ -74,10 +74,10 @@ export default function SeasonPicker({ names, selected, onPick }: Props) {
             tabIndex={i === selected ? 0 : -1}
             className={`${CELL} cursor-pointer transition-colors ${
               i < selected
-                ? "border-tone text-sumi shadow-[inset_0_-3px_0_var(--color-sumi)] hover:border-sumi hover:text-jump"
+                ? "border-tone text-sumi shadow-[inset_0_-3px_0_var(--color-sumi)] hover:border-sumi hover:text-jump-deep"
                 : i === selected
                   ? "border-sumi text-sumi"
-                  : "border-tone text-ash hover:border-sumi hover:text-jump"
+                  : "border-tone text-ash hover:border-sumi hover:text-jump-deep"
             }`}
           >
             {/* Same padding on both layers, so the black copy stays on top of its cell */}

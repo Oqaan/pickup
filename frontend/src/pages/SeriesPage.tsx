@@ -54,14 +54,14 @@ function SeriesView() {
   const backToSearch = cameFromApp ? (
     <button
       onClick={() => navigate(-1)}
-      className="py-3 -my-3 font-mono text-xs tracking-widest text-ash hover:text-jump cursor-pointer"
+      className="py-3 -my-3 font-mono text-xs tracking-widest text-ash hover:text-jump-deep cursor-pointer"
     >
       ← BACK
     </button>
   ) : (
     <Link
       to="/"
-      className="inline-block py-3 -my-3 font-mono text-xs tracking-widest text-ash hover:text-jump"
+      className="inline-block py-3 -my-3 font-mono text-xs tracking-widest text-ash hover:text-jump-deep"
     >
       ← BACK TO SEARCH
     </Link>
@@ -149,7 +149,7 @@ function SeriesView() {
           series at a time.
         </p>
         <div className="flex gap-4 mt-8 font-mono text-xs tracking-widest">
-          <Link to="/" className="text-sumi hover:text-jump">
+          <Link to="/" className="text-sumi hover:text-jump-deep">
             ← BACK TO SEARCH
           </Link>
           <span className="text-tone">·</span>
@@ -176,12 +176,12 @@ function SeriesView() {
           <button
             type="button"
             onClick={retry}
-            className="text-sumi hover:text-jump cursor-pointer"
+            className="text-sumi hover:text-jump-deep cursor-pointer"
           >
             TRY AGAIN →
           </button>
           <span className="text-tone">·</span>
-          <Link to="/" className="text-sumi hover:text-jump">
+          <Link to="/" className="text-sumi hover:text-jump-deep">
             ← BACK TO SEARCH
           </Link>
         </div>
@@ -329,7 +329,7 @@ function SeriesView() {
     <>
       <button
         onClick={copyLink}
-        className="flex items-center gap-2 mt-3 py-3 -mb-3 font-mono text-xs tracking-widest text-sumi hover:text-jump cursor-pointer"
+        className="flex items-center gap-2 mt-3 py-3 -mb-3 font-mono text-xs tracking-widest text-sumi hover:text-jump-deep cursor-pointer"
       >
         {nativeShare ? (
           <svg
@@ -433,7 +433,7 @@ function SeriesView() {
         href={reportUrl}
         target="_blank"
         rel="noreferrer"
-        className="inline-block -mt-1 py-3 -mb-3 text-sumi hover:text-jump"
+        className="inline-block -mt-1 py-3 -mb-3 text-sumi hover:text-jump-deep"
       >
         WRONG? REPORT IT
       </a>
@@ -663,7 +663,7 @@ function SeriesView() {
                     />
                   )}
                 </div>
-                <p className="font-body text-xs text-sumi group-hover:text-jump mt-2 leading-snug truncate">
+                <p className="font-body text-xs text-sumi group-hover:text-jump-deep mt-2 leading-snug truncate">
                   {s.title}
                 </p>
               </Link>

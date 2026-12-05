@@ -19,7 +19,7 @@ const PER_PAGE = 30;
 
 const SORTS = [
   { id: "popular", label: "POPULAR" },
-  { id: "az", label: "A-Z" },
+  { id: "az", label: "A–Z" },
   { id: "longest", label: "LONGEST" },
 ] as const;
 
@@ -48,7 +48,7 @@ function size(s: SeriesSummary) {
     return `${s.totalVolumes} volumes`;
   }
   if (s.publicationStatus !== "FINISHED" || !s.totalChapters) return "Ongoing";
-  const vol = s.totalVolumes ? ` · ${s.totalVolumes} vol` : "";
+  const vol = s.totalVolumes ? ` ·\u00a0${s.totalVolumes} vol` : "";
   return `${s.totalChapters} chapters${vol}`;
 }
 
@@ -220,7 +220,7 @@ export default function BrowsePage() {
 
   return (
     <main className="max-w-6xl mx-auto px-6 pt-12 pb-0">
-      <div className="flex flex-wrap items-end justify-between gap-6">
+      <div className="relative flex flex-wrap items-end justify-between gap-6">
         <div>
           <h1
             ref={headingRef}
@@ -254,7 +254,7 @@ export default function BrowsePage() {
                 className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 font-mono text-xs tracking-widest pb-1 border-b-2 cursor-pointer transition ${
                   type === t.id
                     ? "border-jump text-sumi"
-                    : "border-transparent text-ash hover:text-jump"
+                    : "border-transparent text-ash hover:text-jump-deep"
                 }`}
               >
                 {t.label}
@@ -268,25 +268,26 @@ export default function BrowsePage() {
               if (!menuRef.current?.contains(e.relatedTarget as Node))
                 setMenuOpen(false);
             }}
-            className="relative"
+            // On phones the button moves around as the row wraps, so the menu spans the whole row
+            className="sm:relative"
           >
             <button
               ref={triggerRef}
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
               aria-controls="sort-menu"
-              className="relative after:absolute after:-inset-x-2 after:-inset-y-3 font-mono text-xs tracking-widest pb-1 border-b-2 border-transparent text-ash hover:text-jump cursor-pointer"
+              className="relative after:absolute after:-inset-x-2 after:-inset-y-3 font-mono text-xs tracking-widest pb-1 border-b-2 border-transparent text-ash hover:text-jump-deep cursor-pointer"
             >
               SORT:{" "}
               <span className="text-sumi">
                 {SORTS.find((x) => x.id === sort)!.label}
               </span>{" "}
-              ▾
+              <span aria-hidden="true">▾</span>
             </button>
             {menuOpen && (
               <ul
                 id="sort-menu"
-                className="absolute right-0 top-full mt-2 z-20 bg-paper border border-sumi w-56"
+                className="absolute inset-x-0 sm:left-auto sm:right-0 top-full mt-2 z-20 bg-paper border border-sumi sm:w-56"
               >
                 {SORTS.map((x) => (
                   <li key={x.id}>
@@ -296,7 +297,7 @@ export default function BrowsePage() {
                         go({ sort: x.id });
                         triggerRef.current?.focus({ preventScroll: true });
                       }}
-                      className={`w-full text-left px-3 py-2 cursor-pointer hover:text-jump ${sort === x.id ? "text-sumi" : "text-ash"}`}
+                      className={`w-full text-left px-3 py-2 cursor-pointer hover:text-jump-deep ${sort === x.id ? "text-sumi" : "text-ash"}`}
                     >
                       <span className="font-mono text-xs tracking-widest">
                         {x.label}
@@ -329,7 +330,7 @@ export default function BrowsePage() {
           <button
             type="button"
             onClick={retry}
-            className="mt-4 font-mono text-xs tracking-widest text-sumi hover:text-jump cursor-pointer"
+            className="mt-4 font-mono text-xs tracking-widest text-sumi hover:text-jump-deep cursor-pointer"
           >
             TRY AGAIN →
           </button>
@@ -364,7 +365,7 @@ export default function BrowsePage() {
                 />
               )}
             </div>
-            <p className="font-body text-sm text-sumi group-hover:text-jump mt-3 leading-snug">
+            <p className="font-body text-sm text-sumi group-hover:text-jump-deep mt-3 leading-normal">
               {s.title}
             </p>
             {s.titleNative && (
@@ -441,7 +442,7 @@ export default function BrowsePage() {
             aria-live="polite"
             className="font-mono text-xs tracking-widest text-ash tabular-nums"
           >
-            {first}-{first + visible.length - 1} OF {sorted.length}
+            {first}–{first + visible.length - 1} OF {sorted.length}
           </p>
         </nav>
       )}
