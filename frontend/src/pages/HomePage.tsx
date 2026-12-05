@@ -200,7 +200,7 @@ export default function HomePage() {
 
   const label =
     query.length < 2
-      ? "MOST READ"
+      ? "MOST POPULAR"
       : `${results.length} ${results.length === 1 ? "RESULT" : "RESULTS"}`;
 
   if (error) {
@@ -341,7 +341,7 @@ export default function HomePage() {
 
       <p
         aria-live="polite"
-        className="font-mono text-xs tracking-widest text-ash mt-12 sm:mt-16"
+        className={`font-mono text-xs tracking-widest mt-12 sm:mt-16 ${searching ? "text-ash" : "text-jump-deep"}`}
       >
         {label}
       </p>
@@ -463,11 +463,19 @@ export default function HomePage() {
             Not in the database yet. Every entry is verified by hand, so the
             list grows a few series at a time.
           </p>
-          <SuggestButton
-            key={query}
-            query={query.trim()}
-            className="inline-block mt-4 font-mono text-xs tracking-widest"
-          />
+          <div className="flex flex-wrap gap-x-8 gap-y-3 mt-4">
+            <SuggestButton
+              key={query}
+              query={query.trim()}
+              className="inline-block font-mono text-xs tracking-widest"
+            />
+            <Link
+              to="/browse"
+              className="font-mono text-xs tracking-widest text-ash hover:text-jump"
+            >
+              BROWSE ALL {series.length} SERIES →
+            </Link>
+          </div>
         </div>
       )}
     </main>
