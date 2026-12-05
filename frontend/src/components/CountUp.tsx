@@ -20,7 +20,7 @@ export default function CountUp({ value }: { value: number }) {
       return;
     }
     const controls = animate(count, value, {
-      duration: 0.6,
+      duration: 0.35,
       ease: [0.2, 0, 0, 1],
     });
     return () => controls.stop();
