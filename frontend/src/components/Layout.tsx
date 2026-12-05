@@ -19,7 +19,7 @@ export default function Layout({ children }: Props) {
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <Link
             to="/"
-            className="font-display text-section text-sumi hover:text-jump"
+            className="relative after:absolute after:-inset-x-2 after:-inset-y-2.5 font-display text-section text-sumi hover:text-jump"
           >
             pickup
           </Link>
@@ -30,7 +30,7 @@ export default function Layout({ children }: Props) {
             <NavLink
               to="/browse"
               className={({ isActive }) =>
-                `font-mono text-xs tracking-widest hover:text-jump ${isActive ? "text-sumi" : "text-ash"}`
+                `relative after:absolute after:-inset-x-2 after:-inset-y-2 font-mono text-xs tracking-widest py-1 border-y-2 border-transparent hover:text-jump ${isActive ? "text-sumi border-b-jump" : "text-ash"}`
               }
             >
               LIBRARY
@@ -38,28 +38,11 @@ export default function Layout({ children }: Props) {
             <NavLink
               to="/about"
               className={({ isActive }) =>
-                `font-mono text-xs tracking-widest hover:text-jump ${isActive ? "text-sumi" : "text-ash"}`
+                `relative after:absolute after:-inset-x-2 after:-inset-y-2 font-mono text-xs tracking-widest py-1 border-y-2 border-transparent hover:text-jump ${isActive ? "text-sumi border-b-jump" : "text-ash"}`
               }
             >
               ABOUT
             </NavLink>
-            <a
-              href="https://github.com/Oqaan/pickup"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub repository"
-              className="text-ash hover:text-jump"
-            >
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23.96-.27 1.98-.4 3-.41 1.02 0 2.04.14 3 .41 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.56 22.3 24 17.8 24 12.5 24 5.87 18.63.5 12 .5z" />
-              </svg>
-            </a>
           </div>
         </div>
       </header>
@@ -90,7 +73,7 @@ export default function Layout({ children }: Props) {
                     href="https://mangadex.org"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sumi hover:text-jump"
+                    className="text-sumi underline decoration-tone underline-offset-4 hover:text-jump hover:decoration-jump"
                   >
                     MangaDex
                   </a>{" "}
@@ -102,7 +85,7 @@ export default function Layout({ children }: Props) {
                     href="https://myanimelist.net"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sumi hover:text-jump"
+                    className="text-sumi underline decoration-tone underline-offset-4 hover:text-jump hover:decoration-jump"
                   >
                     MyAnimeList
                   </a>
@@ -114,13 +97,13 @@ export default function Layout({ children }: Props) {
               <p className="font-mono text-xs tracking-widest text-ash">
                 CONTRIBUTE
               </p>
-              <ul className="mt-3 space-y-2 font-body text-sm">
+              <ul className="mt-3 space-y-4 sm:space-y-2 font-body text-sm">
                 <li>
                   <a
                     href="https://github.com/Oqaan/pickup/issues/new"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sumi hover:text-jump"
+                    className="relative after:absolute after:-inset-x-1 after:-inset-y-2 sm:after:-inset-y-1 text-sumi hover:text-jump"
                   >
                     Report a wrong chapter
                   </a>
@@ -130,7 +113,7 @@ export default function Layout({ children }: Props) {
                     href="https://github.com/Oqaan/pickup/issues/new"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sumi hover:text-jump"
+                    className="relative after:absolute after:-inset-x-1 after:-inset-y-2 sm:after:-inset-y-1 text-sumi hover:text-jump"
                   >
                     Suggest a series
                   </a>
@@ -140,31 +123,52 @@ export default function Layout({ children }: Props) {
                     href="https://discord.com/users/692075007274254417"
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sumi hover:text-jump"
+                    className="relative after:absolute after:-inset-x-1 after:-inset-y-2 sm:after:-inset-y-1 text-sumi hover:text-jump"
                   >
                     Contact me on Discord
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://github.com/Oqaan/pickup"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="relative after:absolute after:-inset-x-1 after:-inset-y-2 sm:after:-inset-y-1 text-sumi hover:text-jump"
+                  >
+                    Source on GitHub
                   </a>
                 </li>
               </ul>
             </div>
           </div>
 
-          <div className="font-mono text-xs text-ash mt-12 pt-6 border-t border-tone/50 flex flex-wrap gap-x-3 gap-y-2">
-            <span>© 2026 pickup</span>
-            <span>·</span>
-            <Link to="/browse" className="hover:text-jump">
-              All series
+          <div className="font-mono text-xs tracking-widest uppercase text-ash mt-12 pt-6 border-t border-tone/50 flex flex-wrap gap-x-3 gap-y-3">
+            <span className="w-full sm:w-auto">© 2026 pickup</span>
+            <span className="hidden sm:inline">·</span>
+            <Link
+              to="/browse"
+              className="relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump"
+            >
+              Library
             </Link>
             <span>·</span>
-            <Link to="/about" className="hover:text-jump">
+            <Link
+              to="/about"
+              className="relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump"
+            >
               About
             </Link>
             <span>·</span>
-            <Link to="/legal" className="hover:text-jump">
+            <Link
+              to="/legal"
+              className="relative after:absolute after:-inset-x-1 after:-inset-y-3 hover:text-jump"
+            >
               Legal
             </Link>
             <span className="hidden sm:inline">·</span>
-            <span className="w-full sm:w-auto">pickup hosts nothing, it only points you to the chapter</span>
+            <span className="w-full sm:w-auto text-balance">
+              pickup hosts nothing, it only points you to the chapter
+            </span>
           </div>
         </div>
       </footer>
