@@ -233,7 +233,11 @@ export default function BrowsePage() {
             {ready ? (
               <>
                 {shown.length} SERIES,{" "}
-                {type === "novel" ? "VOLUME BY VOLUME" : "CHAPTER BY CHAPTER"}
+                {type === "novel"
+                  ? "VOLUME BY VOLUME"
+                  : type === "manga"
+                    ? "CHAPTER BY CHAPTER"
+                    : "BY CHAPTER OR VOLUME"}
               </>
             ) : (
               <span className="invisible">LOADING</span>
@@ -247,7 +251,7 @@ export default function BrowsePage() {
                 key={t.id}
                 onClick={() => go({ type: t.id })}
                 aria-pressed={type === t.id}
-                className={`font-mono text-xs tracking-widest pb-1 border-b-2 cursor-pointer transition ${
+                className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 font-mono text-xs tracking-widest pb-1 border-b-2 cursor-pointer transition ${
                   type === t.id
                     ? "border-jump text-sumi"
                     : "border-transparent text-ash hover:text-jump"
@@ -271,7 +275,7 @@ export default function BrowsePage() {
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
               aria-controls="sort-menu"
-              className="font-mono text-xs tracking-widest pb-1 border-b-2 border-transparent text-ash hover:text-jump cursor-pointer"
+              className="relative after:absolute after:-inset-x-2 after:-inset-y-3 font-mono text-xs tracking-widest pb-1 border-b-2 border-transparent text-ash hover:text-jump cursor-pointer"
             >
               SORT:{" "}
               <span className="text-sumi">
@@ -364,7 +368,10 @@ export default function BrowsePage() {
               {s.title}
             </p>
             {s.titleNative && (
-              <p className="font-jp text-xs text-ash mt-0.5 truncate">
+              <p
+                lang={/[\uac00-\ud7af]/.test(s.titleNative) ? "ko" : "ja"}
+                className="font-jp text-xs text-ash mt-0.5 truncate"
+              >
                 {s.titleNative}
               </p>
             )}
@@ -381,12 +388,14 @@ export default function BrowsePage() {
             {s.publicationStatus && (
               <div className="mt-auto pt-3">
                 <span
-                  className={`inline-block font-mono text-xs tracking-widest px-2 py-1 border ${
-                    tag(s).loud
-                      ? "border-jump-deep text-jump-deep"
-                      : "border-tone text-ash"
+                  className={`inline-flex items-center gap-2 font-mono text-xs tracking-widest ${
+                    tag(s).loud ? "text-jump-deep" : "text-ash"
                   }`}
                 >
+                  <span
+                    aria-hidden="true"
+                    className={`size-1.5 ${tag(s).loud ? "bg-jump" : "bg-tone"}`}
+                  />
                   {tag(s).label}
                 </span>
               </div>
