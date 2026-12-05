@@ -97,7 +97,7 @@ export default function Shelf({
       <div
         ref={row}
         onScroll={track}
-        className="flex gap-x-6 mt-2 pt-2 -mb-2 pb-2 -mx-6 px-6 scroll-px-6 lg:mx-[-0.5rem] lg:px-2 lg:scroll-px-2 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none]"
+        className="flex gap-x-6 mt-2 pt-2 -mb-2 pb-2 -mx-6 px-6 scroll-px-6 lg:-mx-2 lg:px-2 lg:scroll-px-2 overflow-x-auto snap-x snap-mandatory scrollbar-none"
       >
         {cards.map((c) => (
           <Link
