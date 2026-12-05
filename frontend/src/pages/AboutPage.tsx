@@ -50,7 +50,7 @@ export default function AboutPage() {
 
         <p>
           Every series page shows when its numbers were last verified, and has a
-          "Wrong? Report it" link right next to that date if you spot a mistake.
+          “Wrong? Report it” link right next to that date if you spot a mistake.
         </p>
 
         <p>

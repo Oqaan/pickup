@@ -5,13 +5,19 @@ type Props = {
   names: string[];
   selected: number;
   onPick: (index: number) => void;
+  labelledBy?: string;
 };
 
 const GLIDE = "cubic-bezier(0.2, 0, 0, 1)";
 const CELL =
   "font-body text-sm px-3 py-2 border text-center whitespace-nowrap";
 
-export default function SeasonPicker({ names, selected, onPick }: Props) {
+export default function SeasonPicker({
+  names,
+  selected,
+  onPick,
+  labelledBy,
+}: Props) {
   const reduceMotion = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
   const cover = useRef<HTMLDivElement>(null);
@@ -47,7 +53,12 @@ export default function SeasonPicker({ names, selected, onPick }: Props) {
   }, [selected, layoutKey, reduceMotion]);
 
   return (
-    <div ref={box} className="relative mt-4">
+    <div
+      ref={box}
+      role="group"
+      aria-labelledby={labelledBy}
+      className="relative mt-4"
+    >
       <div className="flex flex-wrap gap-2">
         {names.map((name, i) => (
           <button
