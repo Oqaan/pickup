@@ -18,7 +18,8 @@ export type ShelfCard = {
 type Props = {
   label: string;
   title: string;
-  cards: ShelfCard[];
+  cards: ShelfCard[] | null;
+  tagged?: boolean;
   onOpen: () => void;
   className?: string;
 };
@@ -60,6 +61,7 @@ export default function Shelf({
   label,
   title,
   cards,
+  tagged,
   onOpen,
   className,
 }: Props) {
@@ -88,7 +90,7 @@ export default function Shelf({
           <p className="font-mono text-xs tracking-widest text-jump-deep">{label}</p>
           <h2 className="font-display text-notice text-sumi mt-3">{title}</h2>
         </div>
-        {cards.length > 5 && (
+        {cards && cards.length > 5 && (
           <div className="hidden lg:flex gap-2">
             <Arrow dir="left" disabled={atStart} onClick={() => scroll(-1)} />
             <Arrow dir="right" disabled={atEnd} onClick={() => scroll(1)} />
@@ -99,9 +101,27 @@ export default function Shelf({
       <div
         ref={row}
         onScroll={track}
+        aria-busy={!cards}
         className="flex gap-x-6 mt-2 pt-2 -mb-2 pb-2 -mx-6 px-6 scroll-px-6 lg:-mx-2 lg:px-2 lg:scroll-px-2 overflow-x-auto snap-x snap-mandatory scrollbar-none"
       >
-        {cards.map((c) => (
+        {!cards && [0, 1, 2, 3, 4].map((i) => (
+          <div
+            key={i}
+            className="shrink-0 w-[42%] sm:w-[30%] lg:w-[calc((100%-6rem)/5)]"
+          >
+            <div className="aspect-2/3 bg-tone/20" />
+            <div className="h-10.5 mt-3 flex flex-col justify-center gap-2.5">
+              <div className="h-3 w-full bg-tone/20" />
+              <div className="h-3 w-1/2 bg-tone/20" />
+            </div>
+            {tagged && (
+              <div className="h-4 mt-1 flex items-center">
+                <div className="h-3 w-1/3 bg-tone/20" />
+              </div>
+            )}
+          </div>
+        ))}
+        {cards?.map((c) => (
           <Link
             key={c.to}
             to={c.to}

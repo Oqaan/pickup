@@ -259,6 +259,10 @@ export default async function middleware(req: Request) {
   return notFound(req);
 }
 
+const ROOT = '<div id="root"></div>';
+// Hidden so visitors don't see it flash before React mounts, crawlers read the raw HTML anyway
+const seededRoot = (body: string) => `<div id="root"><div hidden>${body}</div></div>`;
+
 // Seed #root with a crawlable list of every series, React clears it on mount
 async function homepage(req: Request) {
   const [page, loaded] = await Promise.all([
@@ -318,7 +322,7 @@ async function homepage(req: Request) {
           listData(list),
         )}</head>`,
       )
-      .replace('<div id="root"></div>', `<div id="root">${body}</div>`),
+      .replace(ROOT, seededRoot(body)),
     200,
     times,
   );
@@ -375,10 +379,7 @@ async function browsePage(req: Request) {
   `;
 
   return respond(
-    withTags(html, tags).replace(
-      '<div id="root"></div>',
-      `<div id="root">${body}</div>`,
-    ),
+    withTags(html, tags).replace(ROOT, seededRoot(body)),
     200,
     times,
   );
@@ -538,10 +539,7 @@ async function seriesPage(url: URL, req: Request) {
   `;
 
   return respond(
-    withTags(html, tags).replace(
-      '<div id="root"></div>',
-      `<div id="root">${body}</div>`,
-    ),
+    withTags(html, tags).replace(ROOT, seededRoot(body)),
     200,
     times,
   );
