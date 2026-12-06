@@ -7,7 +7,7 @@ const EMAIL = "hey@pickup.moe";
 
 const link = "text-sumi hover:text-jump-deep underline underline-offset-4";
 const group =
-  "font-mono text-xs tracking-widest text-ash mt-14 pt-6 border-t border-tone/50 scroll-mt-6";
+  "font-mono text-xs tracking-wider text-ash mt-14 pt-6 border-t border-tone/50 scroll-mt-6";
 const item = "font-body font-semibold text-base text-sumi mt-8";
 const body = "mt-2 font-body text-base text-sumi/80 leading-relaxed";
 const toc =
@@ -23,13 +23,13 @@ export default function LegalPage() {
   return (
     <main className="max-w-xl mx-auto px-6 pt-12 pb-0 text-pretty">
       <h1 className="font-display text-title text-sumi">Legal</h1>
-      <p className="font-mono text-xs tracking-widest text-ash mt-3">
+      <p className="font-mono text-xs tracking-wider text-ash mt-3">
         LAST UPDATED DECEMBER 2026
       </p>
 
       <nav
         aria-label="On this page"
-        className="mt-8 flex flex-wrap gap-x-3 gap-y-3 font-mono text-xs tracking-widest text-sumi"
+        className="mt-8 flex flex-wrap gap-x-3 gap-y-3 font-mono text-xs tracking-wider text-sumi"
       >
         <a href="#imprint" className={toc}>
           IMPRINT
@@ -50,14 +50,14 @@ export default function LegalPage() {
       >
         Imprint
       </h2>
-      <p className="font-mono text-xs tracking-widest text-ash mt-2">
+      <p className="font-mono text-xs tracking-wider text-ash mt-2">
         OFFENLEGUNG GEMÄSS § 25 MEDIENGESETZ (DISCLOSURE UNDER THE AUSTRIAN
         MEDIA ACT)
       </p>
 
       <dl className="mt-6 space-y-4 font-body text-base text-sumi/80 leading-relaxed">
         <div>
-          <dt className="font-mono text-xs tracking-widest text-ash">
+          <dt className="font-mono text-xs tracking-wider text-ash">
             MEDIA OWNER
           </dt>
           <dd className="mt-1">
@@ -65,7 +65,7 @@ export default function LegalPage() {
           </dd>
         </div>
         <div>
-          <dt className="font-mono text-xs tracking-widest text-ash">
+          <dt className="font-mono text-xs tracking-wider text-ash">
             CONTACT
           </dt>
           <dd className="mt-1">
@@ -75,7 +75,7 @@ export default function LegalPage() {
           </dd>
         </div>
         <div>
-          <dt className="font-mono text-xs tracking-widest text-ash">
+          <dt className="font-mono text-xs tracking-wider text-ash">
             PURPOSE
           </dt>
           <dd className="mt-1">

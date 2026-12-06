@@ -15,21 +15,26 @@
 
   --text-answer: clamp(3.75rem, 9vw, 4.5rem);
   --text-answer--line-height: 0.95;
+  --text-answer--letter-spacing: -0.02em;
 
   --text-answer-prose: 2.25rem;
   --text-answer-prose--line-height: 1.25;
+  --text-answer-prose--letter-spacing: -0.02em;
 
   --text-hero: clamp(3rem, 7vw, 3.75rem);
   --text-hero--line-height: 1.05;
+  --text-hero--letter-spacing: -0.02em;
 
   --text-title: clamp(2.25rem, 6vw, 3rem);
   --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
 
   --text-input: clamp(1.875rem, 5vw, 2.25rem);
   --text-input--line-height: 1;
 
   --text-notice: 1.75rem;
   --text-notice--line-height: 1.15;
+  --text-notice--letter-spacing: -0.01em;
 
   --text-section: 1.25rem;
   --text-section--line-height: 1.2;

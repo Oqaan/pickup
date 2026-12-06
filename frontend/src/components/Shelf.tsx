@@ -87,7 +87,7 @@ export default function Shelf({
     <section className={className}>
       <div className="flex items-end justify-between gap-6">
         <div>
-          <p className="font-mono text-xs tracking-widest text-jump-deep">{label}</p>
+          <p className="font-mono text-xs tracking-wider text-jump-deep">{label}</p>
           <h2 className="font-display text-notice text-sumi mt-3">{title}</h2>
         </div>
         {cards && cards.length > 5 && (
@@ -144,7 +144,7 @@ export default function Shelf({
               {c.title}
             </p>
             {c.tag && (
-              <p className="font-mono text-xs tracking-widest text-jump-deep mt-1">
+              <p className="font-mono text-xs tracking-wider text-jump-deep mt-1">
                 {c.tag}
               </p>
             )}
