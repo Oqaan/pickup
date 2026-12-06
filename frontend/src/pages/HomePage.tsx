@@ -308,35 +308,44 @@ export default function HomePage() {
         />
       </div>
 
-      {!searching && newest.length > 0 && (
+      {!searching && (loading || newest.length > 0) && (
         <Shelf
           label="NEWLY ADDED"
           title="New on the shelf."
           className="mt-10 sm:mt-12"
           onOpen={() => remember(historyKey, { scroll: window.scrollY })}
-          cards={newest.map((s) => ({
-            slug: s.slug,
-            to: `/anime/${s.slug}`,
-            title: s.title,
-            coverUrl: s.coverUrl,
-          }))}
+          cards={
+            loading
+              ? null
+              : newest.map((s) => ({
+                  slug: s.slug,
+                  to: `/anime/${s.slug}`,
+                  title: s.title,
+                  coverUrl: s.coverUrl,
+                }))
+          }
         />
       )}
 
-      {!searching && shownSeasons.length > 0 && (
+      {!searching && (loading || shownSeasons.length > 0) && (
         <Shelf
           label="NEW SEASONS"
           title="Fresh chapters to read."
           className="mt-10"
           onOpen={() => remember(historyKey, { scroll: window.scrollY })}
-          cards={shownSeasons.map(({ slug, title, coverUrl, newSeason }) => ({
-            slug,
-            to: `/anime/${slug}?season=${encodeURIComponent(newSeason.name)}`,
-            season: newSeason.name,
-            title,
-            coverUrl: newSeason.coverUrl ?? coverUrl,
-            tag: newSeason.name.toUpperCase(),
-          }))}
+          tagged
+          cards={
+            loading
+              ? null
+              : shownSeasons.map(({ slug, title, coverUrl, newSeason }) => ({
+                  slug,
+                  to: `/anime/${slug}?season=${encodeURIComponent(newSeason.name)}`,
+                  season: newSeason.name,
+                  title,
+                  coverUrl: newSeason.coverUrl ?? coverUrl,
+                  tag: newSeason.name.toUpperCase(),
+                }))
+          }
         />
       )}
 

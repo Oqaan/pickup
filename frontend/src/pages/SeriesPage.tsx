@@ -195,15 +195,18 @@ function SeriesView() {
         className="max-w-2xl lg:max-w-6xl mx-auto px-6 pt-12 pb-0 lg:grid lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-x-16"
         aria-busy="true"
       >
-        <div className="hidden lg:block aspect-2/3 bg-tone/30" />
-        <div>
-          <div className="h-3 w-32 bg-tone/20 mb-8" />
-          <div className="h-12 w-64 bg-tone/30" />
+        {/* Same order as the loaded page, so React keeps each block where it is */}
+        <div className="lg:col-start-2">
+          <div className="h-6 mb-8 flex items-center">
+            <div className="h-3 w-32 bg-tone/20" />
+          </div>
+          <div className="h-10 lg:h-13 w-64 bg-tone/30" />
           <div className="h-3 w-24 bg-tone/20 mt-4" />
+          <div className="h-3 w-40 bg-tone/20 mt-3" />
           <div className="h-3 w-48 bg-tone/20 mt-12 sm:mt-16" />
           <div className="flex gap-2 mt-4">
-            <div className="h-9 w-24 bg-tone/20" />
-            <div className="h-9 w-24 bg-tone/20" />
+            <div className="h-9.5 w-24 bg-tone/20" />
+            <div className="h-9.5 w-24 bg-tone/20" />
           </div>
           <div className="mt-12 sm:mt-16 pt-8 border-t border-tone flex flex-col sm:flex-row gap-6 sm:gap-8 sm:items-start">
             <div className="flex-1 min-w-0">
@@ -211,11 +214,47 @@ function SeriesView() {
               <div className="h-14 sm:h-17 w-48 bg-tone/30 mt-3" />
               <div className="h-3 w-56 bg-tone/20 mt-4" />
               <div className="h-3 w-40 bg-tone/20 mt-1" />
+              <div className="h-3 w-24 bg-tone/20 mt-6" />
+              <div className="mt-10 pt-8 border-t border-tone flex flex-col sm:flex-row sm:justify-between gap-6">
+                <div>
+                  <div className="h-3 w-28 bg-tone/20" />
+                  <div className="h-9.5 w-20 bg-tone/20 mt-4" />
+                </div>
+                <div className="h-3 w-24 bg-tone/20" />
+              </div>
             </div>
             <div className="w-44 sm:w-40 shrink-0 lg:hidden">
               <div className="aspect-2/3 bg-tone/30" />
               <div className="h-3 w-14 bg-tone/20 mt-2 mx-auto" />
             </div>
+          </div>
+        </div>
+        <aside className="lg:col-start-1 lg:row-start-1 lg:row-span-2">
+          <div className="hidden lg:block aspect-2/3 bg-tone/30" />
+          <div className="mt-10 lg:mt-8 grid grid-cols-3 lg:grid-cols-2 gap-x-8 gap-y-6">
+            <div className="col-span-3 sm:col-span-1 lg:col-span-2">
+              <div className="h-3 w-16 bg-tone/20" />
+              <div className="h-4 w-28 bg-tone/20 mt-3" />
+            </div>
+            <div>
+              <div className="h-3 w-16 bg-tone/20" />
+              <div className="h-4 w-12 bg-tone/20 mt-3" />
+            </div>
+            <div>
+              <div className="h-3 w-16 bg-tone/20" />
+              <div className="h-4 w-16 bg-tone/20 mt-3" />
+            </div>
+          </div>
+        </aside>
+        <div className="mt-16 sm:mt-24 pt-8 border-t border-tone lg:col-span-2">
+          <div className="h-3 w-24 bg-tone/20" />
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 mt-4">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <div key={i} className={i >= 4 ? "hidden sm:block" : ""}>
+                <div className="aspect-2/3 bg-tone/30" />
+                <div className="h-3 w-3/4 bg-tone/20 mt-2" />
+              </div>
+            ))}
           </div>
         </div>
       </main>

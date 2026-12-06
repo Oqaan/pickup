@@ -279,8 +279,16 @@ export default function BrowsePage() {
               className="relative after:absolute after:-inset-x-2 after:-inset-y-3 font-mono text-xs tracking-widest pb-1 border-b-2 border-transparent text-ash hover:text-jump-deep cursor-pointer"
             >
               SORT:{" "}
-              <span className="text-sumi">
-                {SORTS.find((x) => x.id === sort)!.label}
+              {/* Every label sits in the same cell, so the button keeps the widest one's width */}
+              <span className="inline-grid text-left text-sumi">
+                {SORTS.map((x) => (
+                  <span
+                    key={x.id}
+                    className={`col-start-1 row-start-1 ${x.id === sort ? "" : "invisible"}`}
+                  >
+                    {x.label}
+                  </span>
+                ))}
               </span>{" "}
               <span aria-hidden="true">▾</span>
             </button>
