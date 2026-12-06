@@ -11,7 +11,7 @@ export default function Layout({ children }: Props) {
     <div className="min-h-screen flex flex-col">
       <a
         href="#content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-sumi focus:text-paper focus:px-4 focus:py-3 font-mono text-xs tracking-widest"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-sumi focus:text-paper focus:px-4 focus:py-3 font-mono text-xs tracking-wider"
       >
         SKIP TO CONTENT
       </a>
@@ -30,7 +30,7 @@ export default function Layout({ children }: Props) {
             <NavLink
               to="/browse"
               className={({ isActive }) =>
-                `relative after:absolute after:-inset-x-2 after:-inset-y-2 font-mono text-xs tracking-widest py-1 border-y-2 border-transparent hover:text-jump-deep ${isActive ? "text-sumi border-b-jump" : "text-ash"}`
+                `relative after:absolute after:-inset-x-2 after:-inset-y-2 font-mono text-xs tracking-wider py-1 border-y-2 border-transparent hover:text-jump-deep ${isActive ? "text-sumi border-b-jump" : "text-ash"}`
               }
             >
               LIBRARY
@@ -38,7 +38,7 @@ export default function Layout({ children }: Props) {
             <NavLink
               to="/about"
               className={({ isActive }) =>
-                `relative after:absolute after:-inset-x-2 after:-inset-y-2 font-mono text-xs tracking-widest py-1 border-y-2 border-transparent hover:text-jump-deep ${isActive ? "text-sumi border-b-jump" : "text-ash"}`
+                `relative after:absolute after:-inset-x-2 after:-inset-y-2 font-mono text-xs tracking-wider py-1 border-y-2 border-transparent hover:text-jump-deep ${isActive ? "text-sumi border-b-jump" : "text-ash"}`
               }
             >
               ABOUT
@@ -62,7 +62,7 @@ export default function Layout({ children }: Props) {
             </div>
 
             <div>
-              <p className="font-mono text-xs tracking-widest text-ash">
+              <p className="font-mono text-xs tracking-wider text-ash">
                 SOURCES
               </p>
               <ul className="mt-3 space-y-2 font-body text-sm text-sumi/70">
@@ -94,7 +94,7 @@ export default function Layout({ children }: Props) {
             </div>
 
             <div>
-              <p className="font-mono text-xs tracking-widest text-ash">
+              <p className="font-mono text-xs tracking-wider text-ash">
                 CONTRIBUTE
               </p>
               <ul className="mt-3 space-y-4 sm:space-y-2 font-body text-sm">
@@ -142,7 +142,7 @@ export default function Layout({ children }: Props) {
             </div>
           </div>
 
-          <div className="font-mono text-xs tracking-widest uppercase text-ash mt-12 pt-6 border-t border-tone/50 flex flex-wrap gap-x-3 gap-y-3">
+          <div className="font-mono text-xs tracking-wider uppercase text-ash mt-12 pt-6 border-t border-tone/50 flex flex-wrap gap-x-3 gap-y-3">
             <span className="w-full sm:w-auto">© 2026 pickup</span>
             <span aria-hidden="true" className="hidden sm:inline">·</span>
             <Link

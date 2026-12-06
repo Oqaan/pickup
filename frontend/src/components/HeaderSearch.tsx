@@ -189,7 +189,7 @@ export default function HeaderSearch() {
         </label>
 
         {empty && (
-          <div className="flex justify-between gap-4 mt-2 px-3 py-3 bg-paper border border-sumi font-mono text-xs tracking-widest text-ash sm:absolute sm:inset-x-0 sm:top-full sm:z-40">
+          <div className="flex justify-between gap-4 mt-2 px-3 py-3 bg-paper border border-sumi font-mono text-xs tracking-wider text-ash sm:absolute sm:inset-x-0 sm:top-full sm:z-40">
             NOTHING FOUND
             <SuggestButton key={q} query={query.trim()} />
           </div>
@@ -203,7 +203,7 @@ export default function HeaderSearch() {
             {!searching && (
               <li
                 role="presentation"
-                className="px-3 pt-3 pb-1 font-mono text-xs tracking-widest text-ash"
+                className="px-3 pt-3 pb-1 font-mono text-xs tracking-wider text-ash"
               >
                 RECENT
               </li>

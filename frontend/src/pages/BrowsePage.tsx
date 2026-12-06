@@ -229,7 +229,7 @@ export default function BrowsePage() {
           >
             Library
           </h1>
-          <p className="font-mono text-xs tracking-widest text-ash mt-3">
+          <p className="font-mono text-xs tracking-wider text-ash mt-3">
             {ready ? (
               <>
                 {shown.length} SERIES,{" "}
@@ -251,7 +251,7 @@ export default function BrowsePage() {
                 key={t.id}
                 onClick={() => go({ type: t.id })}
                 aria-pressed={type === t.id}
-                className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 font-mono text-xs tracking-widest pb-1 border-b-2 cursor-pointer transition ${
+                className={`relative after:absolute after:-inset-x-2 after:-inset-y-3 font-mono text-xs tracking-wider pb-1 border-b-2 cursor-pointer transition ${
                   type === t.id
                     ? "border-jump text-sumi"
                     : "border-transparent text-ash hover:text-jump-deep"
@@ -276,7 +276,7 @@ export default function BrowsePage() {
               onClick={() => setMenuOpen((o) => !o)}
               aria-expanded={menuOpen}
               aria-controls="sort-menu"
-              className="relative after:absolute after:-inset-x-2 after:-inset-y-3 font-mono text-xs tracking-widest pb-1 border-b-2 border-transparent text-ash hover:text-jump-deep cursor-pointer"
+              className="relative after:absolute after:-inset-x-2 after:-inset-y-3 font-mono text-xs tracking-wider pb-1 border-b-2 border-transparent text-ash hover:text-jump-deep cursor-pointer"
             >
               SORT:{" "}
               {/* Every label sits in the same cell, so the button keeps the widest one's width */}
@@ -307,7 +307,7 @@ export default function BrowsePage() {
                       }}
                       className={`w-full text-left px-3 py-2 cursor-pointer hover:text-jump-deep ${sort === x.id ? "text-sumi" : "text-ash"}`}
                     >
-                      <span className="font-mono text-xs tracking-widest">
+                      <span className="font-mono text-xs tracking-wider">
                         {x.label}
                         {sort === x.id && " ✓"}
                       </span>
@@ -338,7 +338,7 @@ export default function BrowsePage() {
           <button
             type="button"
             onClick={retry}
-            className="mt-4 font-mono text-xs tracking-widest text-sumi hover:text-jump-deep cursor-pointer"
+            className="mt-4 font-mono text-xs tracking-wider text-sumi hover:text-jump-deep cursor-pointer"
           >
             TRY AGAIN →
           </button>
@@ -397,7 +397,7 @@ export default function BrowsePage() {
             {s.publicationStatus && (
               <div className="mt-auto pt-3">
                 <span
-                  className={`inline-flex items-center gap-2 font-mono text-xs tracking-widest ${
+                  className={`inline-flex items-center gap-2 font-mono text-xs tracking-wider ${
                     tag(s).loud ? "text-jump-deep" : "text-ash"
                   }`}
                 >
@@ -448,7 +448,7 @@ export default function BrowsePage() {
           </div>
           <p
             aria-live="polite"
-            className="font-mono text-xs tracking-widest text-ash tabular-nums"
+            className="font-mono text-xs tracking-wider text-ash tabular-nums"
           >
             {first}–{first + visible.length - 1} OF {sorted.length}
           </p>

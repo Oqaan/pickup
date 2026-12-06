@@ -206,7 +206,7 @@ export default function HomePage() {
   if (error) {
     return (
       <main className="max-w-6xl mx-auto px-6 pt-12 pb-0">
-        <p className="font-mono text-xs tracking-widest text-ash">
+        <p className="font-mono text-xs tracking-wider text-ash">
           SOMETHING WENT WRONG
         </p>
         <h1 className="font-display text-notice text-sumi mt-3">
@@ -351,7 +351,7 @@ export default function HomePage() {
 
       <p
         aria-live="polite"
-        className={`font-mono text-xs tracking-widest mt-12 sm:mt-16 ${searching ? "text-ash" : "text-jump-deep"}`}
+        className={`font-mono text-xs tracking-wider mt-12 sm:mt-16 ${searching ? "text-ash" : "text-jump-deep"}`}
       >
         {label}
       </p>
@@ -450,7 +450,7 @@ export default function HomePage() {
       {searching && remaining > 0 && (
         <button
           onClick={() => setSearchShown((n) => n + STEP)}
-          className="w-full border-t border-tone mt-10 pt-6 font-mono text-xs tracking-widest text-ash hover:text-jump-deep cursor-pointer"
+          className="w-full border-t border-tone mt-10 pt-6 font-mono text-xs tracking-wider text-ash hover:text-jump-deep cursor-pointer"
         >
           {remaining <= STEP
             ? `SHOW ALL ${results.length} RESULTS`
@@ -461,7 +461,7 @@ export default function HomePage() {
       {!searching && !loading && (
         <Link
           to="/browse"
-          className="block w-full border-t border-tone mt-10 pt-6 text-center font-mono text-xs tracking-widest text-ash hover:text-jump-deep"
+          className="block w-full border-t border-tone mt-10 pt-6 text-center font-mono text-xs tracking-wider text-ash hover:text-jump-deep"
         >
           BROWSE ALL {series.length} SERIES →
         </Link>
@@ -477,11 +477,11 @@ export default function HomePage() {
             <SuggestButton
               key={query}
               query={query.trim()}
-              className="inline-block font-mono text-xs tracking-widest"
+              className="inline-block font-mono text-xs tracking-wider"
             />
             <Link
               to="/browse"
-              className="font-mono text-xs tracking-widest text-ash hover:text-jump-deep"
+              className="font-mono text-xs tracking-wider text-ash hover:text-jump-deep"
             >
               BROWSE ALL {series.length} SERIES →
             </Link>

@@ -41,7 +41,7 @@ export default function AdaptationProgress({
   return (
     <div className="mt-6 max-w-xs">
       <div className="flex items-baseline justify-between gap-4">
-        <p className="font-mono text-xs tracking-widest text-ash">
+        <p className="font-mono text-xs tracking-wider text-ash">
           {source.toUpperCase()} ADAPTED
         </p>
         <p className="font-display text-section text-sumi leading-none">

@@ -5,7 +5,7 @@ export default function NotFoundPage() {
   useSeo({ title: "Not found - pickup", noindex: true });
   return (
     <main className="max-w-2xl mx-auto px-6 pt-12 pb-0">
-      <p className="font-mono text-xs tracking-widest text-ash">404</p>
+      <p className="font-mono text-xs tracking-wider text-ash">404</p>
       <h1 className="font-display text-notice text-sumi mt-3">
         This page does not exist
       </h1>
@@ -14,7 +14,7 @@ export default function NotFoundPage() {
       </p>
       <Link
         to="/"
-        className="inline-block mt-8 font-mono text-xs tracking-widest text-sumi hover:text-jump-deep"
+        className="inline-block mt-8 font-mono text-xs tracking-wider text-sumi hover:text-jump-deep"
       >
         BACK TO SEARCH
       </Link>

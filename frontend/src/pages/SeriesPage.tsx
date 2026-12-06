@@ -54,14 +54,14 @@ function SeriesView() {
   const backToSearch = cameFromApp ? (
     <button
       onClick={() => navigate(-1)}
-      className="py-3 -my-3 font-mono text-xs tracking-widest text-ash hover:text-jump-deep cursor-pointer"
+      className="py-3 -my-3 font-mono text-xs tracking-wider text-ash hover:text-jump-deep cursor-pointer"
     >
       ← BACK
     </button>
   ) : (
     <Link
       to="/"
-      className="inline-block py-3 -my-3 font-mono text-xs tracking-widest text-ash hover:text-jump-deep"
+      className="inline-block py-3 -my-3 font-mono text-xs tracking-wider text-ash hover:text-jump-deep"
     >
       ← BACK TO SEARCH
     </Link>
@@ -140,7 +140,7 @@ function SeriesView() {
   if (error === "not-found") {
     return (
       <main className="max-w-2xl mx-auto px-6 pt-12 pb-0">
-        <p className="font-mono text-xs tracking-widest text-ash">NOT FOUND</p>
+        <p className="font-mono text-xs tracking-wider text-ash">NOT FOUND</p>
         <h1 className="font-display text-notice text-sumi mt-3">
           No entry for “{slug}” yet.
         </h1>
@@ -148,7 +148,7 @@ function SeriesView() {
           This one isn't in the database. The list grows by hand, one verified
           series at a time.
         </p>
-        <div className="flex gap-4 mt-8 font-mono text-xs tracking-widest">
+        <div className="flex gap-4 mt-8 font-mono text-xs tracking-wider">
           <Link to="/" className="text-sumi hover:text-jump-deep">
             ← BACK TO SEARCH
           </Link>
@@ -162,7 +162,7 @@ function SeriesView() {
   if (error) {
     return (
       <main className="max-w-2xl mx-auto px-6 pt-12 pb-0">
-        <p className="font-mono text-xs tracking-widest text-ash">
+        <p className="font-mono text-xs tracking-wider text-ash">
           SOMETHING WENT WRONG
         </p>
         <h1 className="font-display text-notice text-sumi mt-3">
@@ -172,7 +172,7 @@ function SeriesView() {
           It might just be a slow connection. If it keeps happening,
           something's off on my end.
         </p>
-        <div className="flex gap-4 mt-8 font-mono text-xs tracking-widest">
+        <div className="flex gap-4 mt-8 font-mono text-xs tracking-wider">
           <button
             type="button"
             onClick={retry}
@@ -368,7 +368,7 @@ function SeriesView() {
     <>
       <button
         onClick={copyLink}
-        className="flex items-center gap-2 mt-3 py-3 -mb-3 font-mono text-xs tracking-widest text-sumi hover:text-jump-deep cursor-pointer"
+        className="flex items-center gap-2 mt-3 py-3 -mb-3 font-mono text-xs tracking-wider text-sumi hover:text-jump-deep cursor-pointer"
       >
         {nativeShare ? (
           <svg
@@ -444,7 +444,7 @@ function SeriesView() {
   const readingLinks =
     series.readingLinks.length > 0 ? (
       <>
-        <h2 className="font-mono text-xs tracking-widest text-ash">
+        <h2 className="font-mono text-xs tracking-wider text-ash">
           WHERE TO READ
         </h2>
         <div className="flex flex-wrap gap-3 mt-4">
@@ -464,7 +464,7 @@ function SeriesView() {
     ) : null;
 
   const verified = (
-    <div className="shrink-0 font-mono text-xs tracking-widest text-right">
+    <div className="shrink-0 font-mono text-xs tracking-wider text-right">
       {series.verifiedAt && (
         <p className="text-ash">
           VERIFIED{" "}
@@ -509,7 +509,7 @@ function SeriesView() {
 
         <h2
           id="season-picker-label"
-          className="font-mono text-xs tracking-widest text-ash mt-12 sm:mt-16"
+          className="font-mono text-xs tracking-wider text-ash mt-12 sm:mt-16"
         >
           HOW FAR HAVE YOU WATCHED?
         </h2>
@@ -525,7 +525,7 @@ function SeriesView() {
           <div className="flex-1 min-w-0">
             {current.caughtUp ? (
               <>
-                <h2 className="font-mono text-xs tracking-widest text-ash">
+                <h2 className="font-mono text-xs tracking-wider text-ash">
                   NOTHING LEFT
                 </h2>
                 <p
@@ -554,14 +554,14 @@ function SeriesView() {
               </>
             ) : answer ? (
               <>
-                <h2 className="font-mono text-xs tracking-widest text-ash">
+                <h2 className="font-mono text-xs tracking-wider text-ash">
                   START READING AT
                 </h2>
                 <p
                   ref={answerRef}
                   className="font-display text-answer text-jump mt-3 scroll-mb-6"
                 >
-                  <span className="font-body text-base text-sumi mr-3">
+                  <span className="font-body text-base tracking-normal text-sumi mr-3">
                     {novel ? "volume" : "chapter"}
                   </span>
                   <CountUp value={answer} />
@@ -593,14 +593,14 @@ function SeriesView() {
                   />
                 )}
                 {current.animeOriginal && (
-                  <p className="font-mono text-xs tracking-widest text-sumi border border-sumi px-3 py-2 mt-6 inline-block">
+                  <p className="font-mono text-xs tracking-wider text-sumi border border-sumi px-3 py-2 mt-6 inline-block">
                     ANIME ORIGINAL STORY
                   </p>
                 )}
               </>
             ) : (
               <>
-                <h2 className="font-mono text-xs tracking-widest text-ash">
+                <h2 className="font-mono text-xs tracking-wider text-ash">
                   NO STARTING POINT
                 </h2>
                 <p
@@ -635,7 +635,7 @@ function SeriesView() {
           <dl className="tabular-nums mt-10 lg:mt-8 grid grid-cols-3 lg:grid-cols-2 gap-x-8 gap-y-6">
             {series.author && (
               <div className="col-span-3 sm:col-span-1 lg:col-span-2">
-                <dt className="font-mono text-xs tracking-widest text-ash">
+                <dt className="font-mono text-xs tracking-wider text-ash">
                   AUTHOR
                 </dt>
                 <dd className="font-body text-sm text-sumi mt-1">
@@ -645,7 +645,7 @@ function SeriesView() {
             )}
             {series.startYear && (
               <div>
-                <dt className="font-mono text-xs tracking-widest text-ash">
+                <dt className="font-mono text-xs tracking-wider text-ash">
                   STARTED
                 </dt>
                 <dd className="font-body text-sm text-sumi mt-1">
@@ -655,7 +655,7 @@ function SeriesView() {
             )}
             {status && (
               <div>
-                <dt className="font-mono text-xs tracking-widest text-ash">
+                <dt className="font-mono text-xs tracking-wider text-ash">
                   STATUS
                 </dt>
                 <dd className="font-body text-sm text-sumi mt-1">{status}</dd>
@@ -663,7 +663,7 @@ function SeriesView() {
             )}
             {series.totalChapters && (
               <div>
-                <dt className="font-mono text-xs tracking-widest text-ash">
+                <dt className="font-mono text-xs tracking-wider text-ash">
                   CHAPTERS
                 </dt>
                 <dd className="font-body text-sm text-sumi mt-1">
@@ -673,7 +673,7 @@ function SeriesView() {
             )}
             {series.totalVolumes && (
               <div>
-                <dt className="font-mono text-xs tracking-widest text-ash">
+                <dt className="font-mono text-xs tracking-wider text-ash">
                   VOLUMES
                 </dt>
                 <dd className="font-body text-sm text-sumi mt-1">
@@ -687,7 +687,7 @@ function SeriesView() {
 
       {related.length > 0 && (
         <section className="mt-16 sm:mt-24 pt-8 border-t border-tone lg:col-span-2">
-          <h2 className="font-mono text-xs tracking-widest text-ash">
+          <h2 className="font-mono text-xs tracking-wider text-ash">
             MORE SERIES
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 mt-4">
