@@ -259,6 +259,9 @@ export default async function middleware(req: Request) {
   return notFound(req);
 }
 
+// Titles like "The Promised Neverland" would otherwise read "the The Promised Neverland"
+const withoutThe = (title: string) => title.replace(/^The /, "");
+
 const ROOT = '<div id="root"></div>';
 // Hidden so visitors don't see it flash before React mounts, crawlers read the raw HTML anyway
 const seededRoot = (body: string) => `<div id="root"><div hidden>${body}</div></div>`;
@@ -446,8 +449,8 @@ async function seriesPage(url: URL, req: Request) {
   const source = sourceName(series.sourceType);
   const answer =
     series.sourceType === "light_novel" ? "volume" : "chapter and volume";
-  const title = `Where to continue the ${series.title} ${source}`;
-  const description = `Finished the ${series.title} anime? Find the exact ${answer} to continue the ${source} from, for each season`;
+  const title = `Where to continue the ${withoutThe(series.title)} ${source}`;
+  const description = `Finished the ${withoutThe(series.title)} anime? Find the exact ${answer} to continue the ${source} from, for each season`;
   const image = series.coverUrl ?? "https://pickup.moe/og-default.jpg";
   const pageUrl = `https://pickup.moe/anime/${slug}`;
 
@@ -498,13 +501,13 @@ async function seriesPage(url: URL, req: Request) {
   if (faqAnswer) {
     questions.push({
       "@type": "Question",
-      name: `Where should I start the ${series.title} ${source} after the anime?`,
+      name: `Where should I start the ${withoutThe(series.title)} ${source} after the anime?`,
       acceptedAnswer: { "@type": "Answer", text: faqAnswer },
     });
   }
   questions.push({
     "@type": "Question",
-    name: `Is the ${series.title} ${source} finished?`,
+    name: `Is the ${withoutThe(series.title)} ${source} finished?`,
     acceptedAnswer: { "@type": "Answer", text: statusClause(series) },
   });
 
