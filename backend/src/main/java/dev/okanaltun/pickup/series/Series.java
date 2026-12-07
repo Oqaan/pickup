@@ -3,6 +3,7 @@ package dev.okanaltun.pickup.series;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.BatchSize;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -75,6 +76,7 @@ public class Series {
     private List<SeriesAlias> aliases = new ArrayList<>();
 
     @ElementCollection
+    @BatchSize(size = 24)
     @CollectionTable(name = "series_related", joinColumns = @JoinColumn(name = "series_id"))
     @OrderColumn(name = "sort_order")
     @Column(name = "related_slug", nullable = false)

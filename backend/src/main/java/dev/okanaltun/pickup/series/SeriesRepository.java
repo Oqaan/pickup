@@ -16,4 +16,7 @@ public interface SeriesRepository extends JpaRepository<Series, Integer> {
 
     // Resolves the related slugs of a detail page to their titles and covers
     List<Series> findBySlugIn(List<String> slugs);
+
+    @EntityGraph(attributePaths = "adaptations")
+    List<Series> findWithAdaptationsBySlugIn(List<String> slugs);
 }

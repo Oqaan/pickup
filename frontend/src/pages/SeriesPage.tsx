@@ -19,6 +19,7 @@ import {
 import { useSeo } from "../useSeo";
 import { seriesDescription, seriesTitle } from "../seo";
 import { ANSWER_COVER_SIZES, cover, warmCover } from "../cover";
+import { preloadOnScreen } from "../preload";
 import CountUp from "../components/CountUp";
 import AdaptationProgress from "../components/AdaptationProgress";
 import SeasonPicker from "../components/SeasonPicker";
@@ -695,6 +696,7 @@ function SeriesView() {
               <Link
                 key={s.slug}
                 to={`/anime/${s.slug}`}
+                ref={preloadOnScreen(s.slug)}
                 onPointerEnter={() => prefetchSeriesDetail(s.slug)}
                 onFocus={() => prefetchSeriesDetail(s.slug)}
                 // Hidden on mobile so the two-column grid stays an even 2x2

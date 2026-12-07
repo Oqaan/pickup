@@ -5,4 +5,6 @@ import java.util.List;
 
 public interface ReadingLinkRepository extends JpaRepository<ReadingLink, Integer> {
     List<ReadingLink> findBySeriesIdOrderBySortOrder(Integer seriesId);
+
+    List<ReadingLink> findBySeriesIdInOrderBySortOrder(List<Integer> seriesIds);
 }

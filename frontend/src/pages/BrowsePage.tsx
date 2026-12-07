@@ -8,6 +8,7 @@ import {
   seededList,
 } from "../api";
 import { cover, warmCover } from "../cover";
+import { preloadOnScreen } from "../preload";
 import { useSeo } from "../useSeo";
 import { saveScroll, savedScroll } from "../scroll";
 
@@ -358,6 +359,7 @@ export default function BrowsePage() {
           <Link
             key={s.slug}
             to={`/anime/${s.slug}`}
+            ref={preloadOnScreen(s.slug)}
             onPointerEnter={() => prefetchSeriesDetail(s.slug)}
             onFocus={() => prefetchSeriesDetail(s.slug)}
             onClick={() => saveScroll(historyKey)}

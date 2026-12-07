@@ -5,4 +5,6 @@ import java.util.List;
 
 public interface SeriesAliasRepository extends JpaRepository<SeriesAlias, Integer> {
     List<SeriesAlias> findBySeriesId(Integer seriesId);
+
+    List<SeriesAlias> findBySeriesIdIn(List<Integer> seriesIds);
 }

@@ -7,6 +7,7 @@ import {
   seededList,
 } from "../api";
 import { cover } from "../cover";
+import { preloadOnScreen } from "../preload";
 import {
   Link,
   useLocation,
@@ -251,6 +252,7 @@ export default function HomePage() {
                 // Ranks 1 to 3 repeat right below, so keyboards and screen readers skip the fan
                 tabIndex={-1}
                 aria-hidden="true"
+                ref={preloadOnScreen(s.slug)}
                 onPointerEnter={() => prefetchSeriesDetail(s.slug)}
                 className="absolute top-0 w-32 transition duration-200 hover:-translate-y-1"
                 style={place}
@@ -398,6 +400,7 @@ export default function HomePage() {
                   >
                     <Link
                       to={`/anime/${s.slug}`}
+                      ref={preloadOnScreen(s.slug)}
                       // Save the scroll position on the way out
                       onClick={() =>
                         remember(historyKey, {

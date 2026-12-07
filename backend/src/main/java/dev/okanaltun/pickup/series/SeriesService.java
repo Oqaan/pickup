@@ -14,6 +14,8 @@ import dev.okanaltun.pickup.series.dto.*;
 @Service
 public class SeriesService {
 
+        private static final int MAX_BATCH = 24;
+
         private final SeriesRepository repository;
         private final ReadingLinkRepository readingLinkRepository;
         private final SeriesAliasRepository seriesAliasRepository;
@@ -75,6 +77,47 @@ public class SeriesService {
                 Series series = repository.findBySlug(slug)
                                 .orElseThrow(() -> new SeriesNotFoundException(slug));
 
+                // Fetched separately: Hibernate can't join two list collections in one query
+                List<ReadingLink> readingLinks = readingLinkRepository
+                                .findBySeriesIdOrderBySortOrder(series.getId());
+                List<SeriesAlias> aliases = seriesAliasRepository.findBySeriesId(series.getId());
+
+                return detail(series, readingLinks, aliases, resolveRelated(series.getRelated()));
+        }
+
+        @Transactional(readOnly = true)
+        public List<SeriesDetailResponse> findBySlugs(List<String> slugs) {
+                List<String> wanted = slugs.stream().distinct().limit(MAX_BATCH).toList();
+                Map<String, Series> found = repository.findWithAdaptationsBySlugIn(wanted).stream()
+                                .collect(Collectors.toMap(Series::getSlug, s -> s));
+                List<Integer> ids = found.values().stream().map(Series::getId).toList();
+
+                Map<Integer, List<ReadingLink>> readingLinks = readingLinkRepository
+                                .findBySeriesIdInOrderBySortOrder(ids).stream()
+                                .collect(Collectors.groupingBy(rl -> rl.getSeries().getId()));
+                Map<Integer, List<SeriesAlias>> aliases = seriesAliasRepository.findBySeriesIdIn(ids).stream()
+                                .collect(Collectors.groupingBy(a -> a.getSeries().getId()));
+                Map<String, RelatedSeriesResponse> related = resolveRelated(found.values().stream()
+                                .flatMap(s -> s.getRelated().stream())
+                                .distinct()
+                                .toList()).stream()
+                                .collect(Collectors.toMap(RelatedSeriesResponse::slug, r -> r));
+
+                return wanted.stream()
+                                .map(found::get)
+                                .filter(Objects::nonNull)
+                                .map(s -> detail(s,
+                                                readingLinks.getOrDefault(s.getId(), List.of()),
+                                                aliases.getOrDefault(s.getId(), List.of()),
+                                                s.getRelated().stream()
+                                                                .map(related::get)
+                                                                .filter(Objects::nonNull)
+                                                                .toList()))
+                                .toList();
+        }
+
+        private static SeriesDetailResponse detail(Series series, List<ReadingLink> readingLinks,
+                        List<SeriesAlias> aliases, List<RelatedSeriesResponse> related) {
                 List<AdaptationResponse> adaptations = series.getAdaptations().stream()
                                 .map(a -> new AdaptationResponse(
                                                 a.getName(),
@@ -90,18 +133,6 @@ public class SeriesService {
                                                 a.getCoverUrl()))
                                 .toList();
 
-                // Fetched separately: Hibernate can't join two list collections in one query
-                List<ReadingLinkResponse> readingLinks = readingLinkRepository
-                                .findBySeriesIdOrderBySortOrder(series.getId()).stream()
-                                .map(rl -> new ReadingLinkResponse(rl.getLabel(), rl.getUrl()))
-                                .toList();
-
-                List<String> aliases = seriesAliasRepository.findBySeriesId(series.getId()).stream()
-                                .map(SeriesAlias::getAlias)
-                                .toList();
-
-                List<RelatedSeriesResponse> related = resolveRelated(series.getRelated());
-
                 return new SeriesDetailResponse(
                                 series.getSlug(),
                                 series.getTitle(),
@@ -115,10 +146,12 @@ public class SeriesService {
                                 series.getTotalVolumes(),
                                 series.getSourceType(),
                                 series.getVerifiedAt(),
-                                aliases,
+                                aliases.stream().map(SeriesAlias::getAlias).toList(),
                                 related,
                                 adaptations,
-                                readingLinks);
+                                readingLinks.stream()
+                                                .map(rl -> new ReadingLinkResponse(rl.getLabel(), rl.getUrl()))
+                                                .toList());
         }
 
         private List<RelatedSeriesResponse> resolveRelated(List<String> slugs) {

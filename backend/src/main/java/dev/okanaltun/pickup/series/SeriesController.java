@@ -31,6 +31,11 @@ public class SeriesController {
         return ResponseEntity.ok().cacheControl(CACHE).body(service.findAll());
     }
 
+    @GetMapping("/batch")
+    public ResponseEntity<List<SeriesDetailResponse>> batch(@RequestParam List<String> slugs) {
+        return ResponseEntity.ok().cacheControl(CACHE).body(service.findBySlugs(slugs));
+    }
+
     @GetMapping("/{slug}")
     public ResponseEntity<SeriesDetailResponse> detail(@PathVariable String slug) {
         return ResponseEntity.ok().cacheControl(CACHE).body(service.findBySlug(slug));
