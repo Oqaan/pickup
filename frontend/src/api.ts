@@ -99,18 +99,18 @@ export function primeSeriesDetail(slug: string, series: SeriesDetail | null) {
   }
 }
 
-export function fetchSeriesDetail(slug: string): Promise<SeriesDetail> {
-  const cached = detailCache.get(slug);
-  if (cached) return cached;
-
-  const pending = fetch(`${API_BASE}/api/series/${slug}`, {
+function requestSeriesDetail(slug: string): Promise<SeriesDetail> {
+  return fetch(`${API_BASE}/api/series/${slug}`, {
     signal: AbortSignal.timeout(TIMEOUT_MS),
-  })
-    .then((res) => {
-      if (res.status === 404) throw new Error("not-found");
-      if (!res.ok) throw new Error("Failed to load series");
-      return res.json() as Promise<SeriesDetail>;
-    })
+  }).then((res) => {
+    if (res.status === 404) throw new Error("not-found");
+    if (!res.ok) throw new Error("Failed to load series");
+    return res.json() as Promise<SeriesDetail>;
+  });
+}
+
+function keepSeriesDetail(slug: string, request: Promise<SeriesDetail>) {
+  const pending = request
     .then((detail) => {
       detailValues.set(slug, detail);
       return detail;
@@ -123,6 +123,43 @@ export function fetchSeriesDetail(slug: string): Promise<SeriesDetail> {
 
   detailCache.set(slug, pending);
   return pending;
+}
+
+export function fetchSeriesDetail(slug: string): Promise<SeriesDetail> {
+  return (
+    detailCache.get(slug) ?? keepSeriesDetail(slug, requestSeriesDetail(slug))
+  );
+}
+
+// The server answers at most this many series per request
+const BATCH_MAX = 24;
+
+// Loads the series behind the cards on screen in one request, so a tap opens
+// them without the skeleton
+export function prefetchSeriesDetails(slugs: string[]) {
+  const missing = [...new Set(slugs)]
+    .filter((slug) => !detailCache.has(slug))
+    .sort();
+
+  for (let i = 0; i < missing.length; i += BATCH_MAX) {
+    const wanted = missing.slice(i, i + BATCH_MAX);
+    const batch = fetch(
+      `${API_BASE}/api/series/batch?slugs=${wanted.join(",")}`,
+      { signal: AbortSignal.timeout(TIMEOUT_MS) },
+    ).then((res) => {
+      if (!res.ok) throw new Error("Failed to load series");
+      return res.json() as Promise<SeriesDetail[]>;
+    });
+
+    for (const slug of wanted) {
+      const own = batch
+        .then((list) => list.find((s) => s.slug === slug))
+        .catch(() => undefined)
+        // A page waiting on a failed batch still gets its series, or the real error
+        .then((detail) => detail ?? requestSeriesDetail(slug));
+      keepSeriesDetail(slug, own).catch(() => {});
+    }
+  }
 }
 
 // Loads a series before it is clicked, so the click opens it instantly.

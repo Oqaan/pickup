@@ -8,6 +8,7 @@ import {
   seededList,
 } from "../api";
 import { cover } from "../cover";
+import { preloadOnScreen } from "../preload";
 import SuggestButton from "./SuggestButton";
 import { isTyping } from "../keys";
 import { recentSlugs } from "../saved";
@@ -221,6 +222,7 @@ export default function HeaderSearch() {
               >
                 <Link
                   to={`/anime/${s.slug}`}
+                  ref={preloadOnScreen(s.slug)}
                   tabIndex={-1}
                   onClick={close}
                   className={`flex items-center gap-3 px-3 py-2 ${i === active ? "text-jump-deep bg-tone/20" : "text-sumi"}`}

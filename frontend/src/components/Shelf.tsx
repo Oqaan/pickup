@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useReducedMotion } from "motion/react";
 import { cover } from "../cover";
 import { prefetchSeriesDetail } from "../api";
+import { preloadOnScreen } from "../preload";
 
 const SIZES = "(min-width: 1024px) 210px, (min-width: 640px) 30vw, 42vw";
 
@@ -126,6 +127,7 @@ export default function Shelf({
             key={c.to}
             to={c.to}
             onClick={onOpen}
+            ref={preloadOnScreen(c.slug)}
             onPointerEnter={() => prefetchSeriesDetail(c.slug, c.season)}
             onFocus={() => prefetchSeriesDetail(c.slug, c.season)}
             className="group block shrink-0 w-[42%] sm:w-[30%] lg:w-[calc((100%-6rem)/5)] snap-start"
