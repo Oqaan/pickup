@@ -494,5 +494,21 @@
   "soul-eater": {
     "anime": 3588,
     "manga": 908
+  },
+  "nisekoi": {
+    "anime": 18897,
+    "manga": 31499
+  },
+  "black-lagoon": {
+    "anime": 889,
+    "manga": 735
+  },
+  "miss-kobayashis-dragon-maid": {
+    "anime": 33206,
+    "manga": 80119
+  },
+  "the-devil-is-a-part-timer": {
+    "anime": 15809,
+    "manga": 36719
   }
 }
