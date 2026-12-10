@@ -534,5 +534,17 @@
   "a-silent-voice": {
     "anime": 28851,
     "manga": 56805
+  },
+  "bakuman": {
+    "anime": 7674,
+    "manga": 9711
+  },
+  "oregairu": {
+    "anime": 14813,
+    "manga": 40171
+  },
+  "chained-soldier": {
+    "anime": 50392,
+    "manga": 116880
   }
 }
