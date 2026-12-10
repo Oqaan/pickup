@@ -68,6 +68,9 @@ public class Series {
     @Column(name = "verified_at")
     private LocalDate verifiedAt;
 
+    @Column(name = "continued_by")
+    private String continuedBy;
+
     @OneToMany(mappedBy = "series", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("sortOrder ASC")
     private List<Adaptation> adaptations = new ArrayList<>();

@@ -58,6 +58,7 @@ export type SeriesSummary = {
   sourceType?: string;
   adaptationCount?: number;
   caughtUp?: boolean;
+  continuedBy?: string | null;
 };
 
 export type ReadingLink = {

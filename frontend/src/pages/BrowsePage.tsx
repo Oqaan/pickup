@@ -37,9 +37,17 @@ type SourceFilter = (typeof TYPES)[number]["id"];
 const isNovel = (s: SeriesSummary) => s.sourceType === "light_novel";
 
 // Caught up wins, since then there is nothing left to read either way
-function tag(s: SeriesSummary) {
+function tag(s: SeriesSummary, all: SeriesSummary[]) {
   const source = s.sourceType === "light_novel" ? "NOVEL" : "MANGA";
   if (s.caughtUp) return { label: "ANIME CAUGHT UP", loud: false };
+  const next = all.find((n) => n.slug === s.continuedBy);
+  if (next) {
+    // Naruto Shippuden becomes just Shippuden, so the tag fits on a phone
+    const name = next.title.startsWith(`${s.title} `)
+      ? next.title.slice(s.title.length + 1)
+      : next.title;
+    return { label: `NEXT: ${name.toUpperCase()}`, loud: false };
+  }
   return { label: `${source} IS AHEAD`, loud: true };
 }
 
@@ -400,14 +408,14 @@ export default function BrowsePage() {
               <div className="mt-auto pt-3">
                 <span
                   className={`inline-flex items-center gap-2 font-mono text-xs tracking-wider ${
-                    tag(s).loud ? "text-jump-deep" : "text-ash"
+                    tag(s, series).loud ? "text-jump-deep" : "text-ash"
                   }`}
                 >
                   <span
                     aria-hidden="true"
-                    className={`size-1.5 ${tag(s).loud ? "bg-jump" : "bg-tone"}`}
+                    className={`size-1.5 ${tag(s, series).loud ? "bg-jump" : "bg-tone"}`}
                   />
-                  {tag(s).label}
+                  {tag(s, series).label}
                 </span>
               </div>
             )}

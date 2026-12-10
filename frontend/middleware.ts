@@ -118,6 +118,7 @@ type Listed = {
   sourceType?: string;
   adaptationCount?: number;
   caughtUp?: boolean;
+  continuedBy?: string | null;
 };
 
 const esc = (s: string) =>
@@ -165,6 +166,7 @@ const listData = (list: Listed[]) =>
     sourceType: s.sourceType,
     adaptationCount: s.adaptationCount,
     caughtUp: s.caughtUp,
+    continuedBy: s.continuedBy,
   }));
 
 // A protected preview deploy answers with Vercel's login page unless the visitor's cookie comes along

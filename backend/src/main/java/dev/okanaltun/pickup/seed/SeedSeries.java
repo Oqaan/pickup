@@ -20,6 +20,7 @@ public record SeedSeries(
                 String mangadexId,
                 List<String> aliases,
                 List<String> related,
+                String continuedBy,
                 List<SeedAdaptation> adaptations,
                 List<SeedReadingLink> readingLinks) {
 
