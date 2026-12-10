@@ -97,6 +97,7 @@ public class SeedRunner implements CommandLineRunner {
         series.setAnilistId(entry.anilistId());
         series.setPopularity(entry.popularity() != null ? entry.popularity() : 0);
         series.setMangadexId(entry.mangadexId());
+        series.setContinuedBy(entry.continuedBy());
     }
 
     private void applyChildren(Series series, SeedSeries entry) {

@@ -15,5 +15,6 @@ public record SeriesSummaryResponse(
                 Integer totalVolumes,
                 String sourceType,
                 int adaptationCount,
-                boolean caughtUp) {
+                boolean caughtUp,
+                String continuedBy) {
 }

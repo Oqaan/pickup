@@ -58,7 +58,8 @@ public class SeriesService {
                                                         s.getTotalVolumes(),
                                                         s.getSourceType(),
                                                         own.size(),
-                                                        caughtUp);
+                                                        caughtUp,
+                                                        s.getContinuedBy());
                                 })
                                 .toList();
         }

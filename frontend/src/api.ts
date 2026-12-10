@@ -37,6 +37,7 @@ export function seededList(): SeriesSummary[] | null {
       totalVolumes?: number | null;
       adaptationCount?: number;
       caughtUp?: boolean;
+      continuedBy?: string | null;
     }[]
   >("__pickup_list__");
   return raw ? raw.map((s) => ({ ...s, aliases: [] as string[] })) : null;
