@@ -291,6 +291,13 @@ function SeriesView() {
   // Webtoons have no per-volume covers, so use the series cover instead of nothing
   const answerCover = current.coverUrl ?? series.coverUrl;
 
+  const withCover = (head: React.ReactNode) => (
+    <div className="flex items-start justify-between gap-4">
+      <div className="min-w-0">{head}</div>
+      {answerCoverBlock("w-24 shrink-0 sm:hidden")}
+    </div>
+  );
+
   const hasInfo =
     series.author ||
     series.startYear ||
@@ -455,7 +462,7 @@ function SeriesView() {
               href={l.url}
               target="_blank"
               rel="noreferrer"
-              className="font-body text-sm px-4 py-2 border border-tone text-sumi hover:bg-sumi hover:border-sumi hover:text-paper transition"
+              className="font-body text-sm whitespace-nowrap px-4 py-2 border border-tone text-sumi hover:bg-sumi hover:border-sumi hover:text-paper transition"
             >
               {l.label}
             </a>
@@ -526,15 +533,19 @@ function SeriesView() {
           <div className="flex-1 min-w-0">
             {current.caughtUp ? (
               <>
-                <h2 className="font-mono text-xs tracking-wider text-ash">
-                  NOTHING LEFT
-                </h2>
-                <p
-                  ref={answerRef}
-                  className="font-display text-answer-prose text-sumi text-balance mt-3 scroll-mb-6"
-                >
-                  You're all caught up.
-                </p>
+                {withCover(
+                  <>
+                    <h2 className="font-mono text-xs tracking-wider text-ash">
+                      NOTHING LEFT
+                    </h2>
+                    <p
+                      ref={answerRef}
+                      className="font-display text-answer-prose text-sumi text-balance mt-3 scroll-mb-6"
+                    >
+                      You're all caught up.
+                    </p>
+                  </>,
+                )}
                 <p className="font-body text-sm text-sumi/70 mt-4 max-w-prose leading-relaxed">
                   The anime covers the {novel ? "light novel" : "manga"} through
                   to the end.
@@ -555,27 +566,31 @@ function SeriesView() {
               </>
             ) : answer ? (
               <>
-                <h2 className="font-mono text-xs tracking-wider text-ash">
-                  START READING AT
-                </h2>
-                <p
-                  ref={answerRef}
-                  className="font-display text-answer text-jump mt-3 scroll-mb-6"
-                >
-                  <span className="font-body text-base tracking-normal text-sumi mr-3">
-                    {novel ? "volume" : "chapter"}
-                  </span>
-                  <CountUp value={answer} />
-                </p>
-                <p className="font-mono text-xs text-sumi mt-4">
-                  {!novel &&
-                    current.continueVolume &&
-                    `Volume ${current.continueVolume} · `}
-                  {current.name}
-                  {current.episodeStart && current.episodeEnd
-                    ? ` · Episodes ${current.episodeStart}–${current.episodeEnd}`
-                    : current.episodes && ` · ${current.episodes} episodes`}
-                </p>
+                {withCover(
+                  <>
+                    <h2 className="font-mono text-xs tracking-wider text-ash">
+                      START READING AT
+                    </h2>
+                    <p
+                      ref={answerRef}
+                      className="font-display text-answer text-jump mt-3 scroll-mb-6 flex flex-wrap items-baseline gap-x-3"
+                    >
+                      <span className="font-body text-base tracking-normal text-sumi">
+                        {novel ? "volume" : "chapter"}
+                      </span>
+                      <CountUp value={answer} />
+                    </p>
+                    <p className="font-mono text-xs text-sumi mt-4">
+                      {!novel &&
+                        current.continueVolume &&
+                        `Volume ${current.continueVolume} · `}
+                      {current.name}
+                      {current.episodeStart && current.episodeEnd
+                        ? ` · Episodes ${current.episodeStart}–${current.episodeEnd}`
+                        : current.episodes && ` · ${current.episodes} episodes`}
+                    </p>
+                  </>,
+                )}
                 {notes}
                 {total && (
                   <AdaptationProgress
@@ -601,21 +616,25 @@ function SeriesView() {
               </>
             ) : (
               <>
-                <h2 className="font-mono text-xs tracking-wider text-ash">
-                  NO STARTING POINT
-                </h2>
-                <p
-                  ref={answerRef}
-                  className="font-display text-answer-prose text-sumi text-balance mt-3 scroll-mb-6"
-                >
-                  Not a continuation point.
-                </p>
+                {withCover(
+                  <>
+                    <h2 className="font-mono text-xs tracking-wider text-ash">
+                      NO STARTING POINT
+                    </h2>
+                    <p
+                      ref={answerRef}
+                      className="font-display text-answer-prose text-sumi text-balance mt-3 scroll-mb-6"
+                    >
+                      Not a continuation point.
+                    </p>
+                  </>,
+                )}
                 {notes}
               </>
             )}
             {copyButton}
-            <div className="mt-10 pt-8 border-t border-tone flex flex-col sm:flex-row sm:items-start sm:justify-between gap-6">
-              <div>{readingLinks}</div>
+            <div className="mt-10 pt-8 border-t border-tone flex flex-wrap items-start justify-between gap-x-4 gap-y-6">
+              <div className="min-w-0">{readingLinks}</div>
               {verified}
             </div>
             <p aria-live="polite" className="sr-only">
@@ -626,7 +645,7 @@ function SeriesView() {
             </p>
           </div>
 
-          {answerCoverBlock("w-44 sm:w-40 shrink-0 lg:hidden")}
+          {answerCoverBlock("hidden sm:block w-40 shrink-0 lg:hidden")}
         </div>
       </div>
 

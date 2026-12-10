@@ -32,4 +32,4 @@ export function warmCover(url: string, widths: number[], sizes: string) {
 }
 
 // Shared with the hover prefetch, so both ask for the same file
-export const ANSWER_COVER_SIZES = "(min-width: 1024px) 288px, 176px";
+export const ANSWER_COVER_SIZES = "(min-width: 1024px) 288px, (min-width: 640px) 160px, 96px";
